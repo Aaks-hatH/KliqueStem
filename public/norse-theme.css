@@ -555,3 +555,100 @@ html::before { background: radial-gradient(140% 100% at 50% 40%, transparent 65%
 /* keep the larger, higher-contrast text from the size/contrast pass, but warm it to match */
 :root { --nx-mist: #c6bca8; --cp-muted: #c6bca8; }
 .cp-hero__desc { color: #e4dcc9; }
+
+
+/* ==========================================================================
+   DESIGN PASS 2: Apple x Vercel.
+   Same palette, fonts, logo and components. Refined with a soft radius scale,
+   hairline borders, layered surfaces, larger type, more space, calmer motion.
+   Delete this block to return to Design Pass 1.
+   ========================================================================== */
+:root {
+  --nx-hair: rgba(236, 228, 210, 0.1);
+  --nx-hair-2: rgba(236, 228, 210, 0.22);
+  --nx-s1: #15120f;
+  --nx-s2: #1c1814;
+  --nx-lift: inset 0 1px 0 rgba(255, 246, 234, 0.05);
+  --nx-r-s: 10px;
+  --nx-r-m: 14px;
+  --nx-r-l: 22px;
+}
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html::before { display: none; }
+p, li { text-wrap: pretty; }
+
+/* radius scale: pills for actions, soft rounds for surfaces */
+.cp-btn, .cp-tab, .cp-chip, .cp-badge-gold, .cp-hero__badge, .nx-skip, .cp-rune-pill { border-radius: 999px; }
+.cp-input, .cp-select, .cp-textarea, .cp-nav__toggle, .cp-avatar, .nx-rail__dot em, .cp-visual-frame { border-radius: var(--nx-r-s); }
+.cp-card, .cp-nav, .cp-nav__links.is-open { border-radius: var(--nx-r-l); }
+.cp-schematic-box, .nx-credit { border-radius: calc(var(--nx-r-l) + 4px); }
+.cp-nav__links.is-open { border-radius: var(--nx-r-m); }
+
+/* navigation: quiet glass bar */
+.cp-nav, .cp-nav.is-scrolled {
+  border-radius: var(--nx-r-m); border: 1px solid var(--nx-hair);
+  background: rgba(16, 14, 12, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: var(--nx-lift), 0 12px 32px -16px rgba(0, 0, 0, 0.7);
+}
+.cp-nav.is-scrolled { border-color: var(--nx-hair-2); }
+.cp-nav__link { font-size: 1rem; letter-spacing: 0; }
+.cp-nav__link::after, .cp-nav__link.is-active::after { height: 1px; background: var(--nx-frost); bottom: -8px; }
+.cp-progress { height: 2px; }
+
+/* buttons: pill, flat ember primary with a lit top edge, translucent secondary */
+.cp-btn { padding: 0.8rem 1.55rem; font-weight: 600; letter-spacing: 0; }
+.cp-btn--gold, .nx-nav-cta { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 20px -8px rgba(212, 85, 43, 0.55); }
+.cp-btn--gold:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 28px -8px rgba(212, 85, 43, 0.7); }
+.cp-btn--outline { background: rgba(236, 228, 210, 0.04); border-color: var(--nx-hair-2); box-shadow: var(--nx-lift); }
+.nx-nav-cta { padding: 0.5rem 1.15rem !important; }
+
+/* hero: one large, tightly set headline, everything else quiet */
+.cp-hero__content { max-width: 900px; }
+.cp-hero__title { font-size: clamp(3.4rem, 9.4vw, 8.4rem); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance; margin-bottom: 1.6rem; }
+.cp-hero__desc { max-width: 36rem; font-size: clamp(1.2rem, 1.7vw, 1.5rem); line-height: 1.5; }
+.cp-hero__badge { padding: 0.4rem 1rem; border-color: var(--nx-hair-2); background: rgba(236, 228, 210, 0.04); }
+.nx-c { animation: nxChar 1.2s var(--nx-ease) calc(0.15s + var(--c) * 0.03s) backwards; }
+.nx-side, .nx-cue span { display: none; }
+.nx-cue { border-color: var(--nx-hair-2); }
+.nx-cue::after { background: var(--nx-frost); }
+.nx-ship { opacity: 0.45; }
+.nx-bigrune { -webkit-text-stroke: 1px rgba(236, 228, 210, 0.05); }
+
+/* sections: more air, larger headings, no ornament under them */
+.cp-section { padding: clamp(6rem, 12vw, 10rem) 0; }
+.cp-section::before { background: var(--nx-hair); }
+.cp-eyebrow { font-size: 0.98rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--nx-gold); margin-bottom: 1rem; }
+.cp-heading { font-size: clamp(2.4rem, 5.4vw, 4.4rem); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; margin-bottom: 1.4rem; }
+.cp-heading::after { display: none; }
+.cp-lead { max-width: 40rem; font-size: clamp(1.2rem, 1.6vw, 1.42rem); line-height: 1.5; }
+.cp-grid-2, .cp-grid-3, .cp-grid-4 { gap: 1.25rem; }
+
+/* cards: layered surface, lit top edge, cursor-following spotlight */
+.cp-card {
+  background: linear-gradient(180deg, var(--nx-s2), var(--nx-s1));
+  border: 1px solid var(--nx-hair);
+  box-shadow: var(--nx-lift), 0 28px 48px -36px rgba(0, 0, 0, 0.9);
+}
+.cp-card:hover { transform: translateY(-3px); border-color: var(--nx-hair-2); box-shadow: var(--nx-lift), 0 32px 56px -34px rgba(0, 0, 0, 1); }
+.cp-card::before { display: block; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgba(236, 228, 210, 0.07), transparent 62%); }
+.cp-card h3, .cp-card h4 { letter-spacing: -0.01em; }
+.cp-schematic-box { background: linear-gradient(180deg, var(--nx-s2), var(--nx-s1)); border: 1px solid var(--nx-hair); box-shadow: var(--nx-lift); }
+.cp-input, .cp-select, .cp-textarea { background: var(--nx-s1); border-color: var(--nx-hair-2); }
+.cp-input:focus, .cp-select:focus, .cp-textarea:focus { box-shadow: 0 0 0 3px rgba(236, 228, 210, 0.12); }
+.cp-tab { padding: 0.5rem 1.1rem; }
+.cp-tab.is-active { box-shadow: none; }
+
+/* motion: smoother, shorter travel, no tilt, no letter spin */
+@keyframes nxRise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes nxCardIn { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes nxChar { from { opacity: 0; transform: translateY(0.4em); } }
+@keyframes nxCarve { from { opacity: 0; transform: translateY(0.45em); } }
+.cp-reveal.is-visible .cp-card { animation-duration: 0.9s !important; animation-timing-function: var(--nx-ease) !important; }
+.cp-heading.nx-split.nx-in .nx-ch { animation: nxCarve 0.9s var(--nx-ease) calc(var(--ci) * 16ms) backwards; }
+.nx-mq { transform: none; }
+.nx-mq__g span { letter-spacing: -0.02em; }
+
+/* footer */
+.nx-foot { padding: 4rem 0 2.5rem; }
+.nx-foot__links a { font-size: 1rem; }
