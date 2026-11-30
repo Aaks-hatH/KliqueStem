@@ -4,77 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>CodePatch STEM | South Brunswick High School</title>
-    <meta name="description" content="CodePatch STEM: accessible, student-led STEM education. Featured chapter: South Brunswick High School Vikings." />
-    <meta name="theme-color" content="#100e0c" />
+    <meta name="description" content="CodePatch STEM: accessible, student-led STEM education. Featured chapter: South Brunswick High School." />
+    <meta name="theme-color" content="#000000" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://esm.sh" crossorigin />
-    <!-- React is needed for first render; three.js is lazy-loaded later by the bundle -->
     <link rel="modulepreload" href="https://esm.sh/react@18.3.1" />
     <link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" />
-    <!-- Fonts load without blocking first paint (the intro waits for them anyway).
-         id matches what the bundle checks for, so it will not add its own font link -->
-    <link id="cp-viking-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+Runic&family=Young+Serif&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Noto+Sans+Runic&family=Young+Serif&display=swap" /></noscript>
-    <link rel="stylesheet" href="./norse-theme.css" />
+    <!-- id matches what the bundle checks for, so it will not add its own font link -->
+    <link id="cp-viking-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="./rsvp.css" />
     <link rel="stylesheet" href="./apply.css" />
-    <!-- Tab icon, cinematic loader, scroll + cursor effects. Runs before the React bundle. -->
-    <script src="./norse-fx.js"></script>
+    <link rel="stylesheet" href="./theme.css" />
+    <!-- Agentic build intro, spatial 3D scroll canvas, liquid cursor. Runs before the React bundle. -->
+    <script src="./fx.js"></script>
   </head>
   <body class="nx-loading">
-    <!-- ========== Cinematic intro: the hall doors ========== -->
-    <div id="nx-intro" role="status" aria-live="polite">
-      <canvas id="nx-intro-fx" aria-hidden="true"></canvas>
+    <!-- Agentic build intro: fx.js fills this with the canvas and the agent cursors -->
+    <div id="ag-intro" role="status" aria-live="polite" aria-label="Building the page"></div>
 
-      <!-- Letterbox bars, like the opening of a film -->
-      <div class="nx-lb nx-lb--t">
-        <span>CodePatch STEM</span>
-        <span>South Brunswick · New Jersey</span>
-        <button type="button" class="nx-skip">Skip</button>
-      </div>
-      <div class="nx-lb nx-lb--b" aria-hidden="true">
-        <span class="nx-chap">Chapter I &mdash; The Forge</span>
-        <span class="nx-pct"><b>000</b><i>%</i></span>
-      </div>
-
-      <div class="nx-gate nx-gate--l"></div>
-      <div class="nx-gate nx-gate--r"></div>
-      <div class="nx-beam" aria-hidden="true"></div>
-
-      <div class="nx-core">
-        <div class="nx-ring">
-          <svg viewBox="-158 -158 316 316" aria-hidden="true">
-            <defs>
-              <filter id="nx-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="3.2" result="b" />
-                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-              </filter>
-            </defs>
-            <circle class="nx-orbit" r="138" stroke-dasharray="867" stroke-dashoffset="867" />
-            <circle class="nx-dash" r="108" />
-            <!-- Kenaz (the torch rune) inside a diamond frame, drawn stroke by stroke -->
-            <g class="nx-rose">
-              <line x1="0" y1="-100" x2="0" y2="100" /><line x1="-100" y1="0" x2="100" y2="0" />
-              <line x1="-70" y1="-70" x2="70" y2="70" /><line x1="70" y1="-70" x2="-70" y2="70" />
-            </g>
-            <g class="nx-valknut" filter="url(#nx-glow)">
-              <path class="nx-stroke nx-stroke--k" pathLength="1" d="M22 -64 L-28 0 L22 64" />
-              <path class="nx-stroke nx-stroke--d" pathLength="1" d="M0 -88 L88 0 L0 88 L-88 0 Z" />
-            </g>
-            <circle class="nx-ember" cx="46" cy="0" r="5" />
-          </svg>
-        </div>
-        <div class="nx-word" aria-label="CodePatch STEM">CodePatch STEM</div>
-        <div class="nx-bar"><i></i></div>
-        <p class="nx-status">Kindling the forge…</p>
-        <button type="button" class="cp-btn cp-btn--gold nx-retry">Try again</button>
-      </div>
-
-      <div class="nx-flash" aria-hidden="true"></div>
-    </div>
-
-    <canvas id="nx-sky" aria-hidden="true"></canvas>
     <div id="root"></div>
     <noscript>CodePatch STEM needs JavaScript to run.</noscript>
     <script src="./codepatch-stem.bundle.js" charset="UTF-8"></script>
