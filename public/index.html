@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="./theme.css" />
     <!-- Agentic build intro, spatial 3D scroll canvas, liquid cursor. Runs before the React bundle. -->
     <script src="./fx.js"></script>
+    <!-- failsafe: never leave a visitor on a blank page, whatever happens to the intro -->
+    <script>setTimeout(function(){var b=document.body,i=document.getElementById("ag-intro");if(b.classList.contains("nx-loading")){b.classList.remove("nx-loading");b.classList.add("nx-ready");if(i)i.remove();}},20000);</script>
   </head>
   <body class="nx-loading">
     <!-- Agentic build intro: fx.js fills this with the canvas and the agent cursors -->
