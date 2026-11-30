@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * CODEPATCH STEM — NORSE VIKING EDITION (PHASE 1 BUNDLED FRONTEND)
- * South Brunswick High School Vikings Chapter | React 18 + Three.js
+ * South Brunswick High School Chapter | React 18
  * Based on Original Site Data | Designed & Developed by Aakshat Hariharan
  * ============================================================================
  */
@@ -559,7 +559,7 @@
     ctx.lineTo(canvas.width, canvas.height - 22);
     ctx.stroke();
 
-    const runes = 'ᚠ  ᚢ  ᚦ  ᚨ  ᚱ  ᚲ  ᚷ  ᚹ  ᚺ  ᚾ  ᛁ  ᛃ  ᛇ  ᛈ  ᛉ  ᛊ  ᛏ  ᛒ  ᛖ  ᛗ  ᛚ  ᛜ  ᛞ  ᛟ';
+    const runes = ' ᚢ  ᚦ  ᚨ  ᚱ  ᚲ  ᚷ  ᚹ  ᚺ  ᚾ  ᛁ  ᛃ  ᛇ  ᛈ  ᛉ  ᛊ  ᛏ  ᛒ  ᛖ  ᛗ  ᛚ  ᛜ  ᛞ  ᛟ';
     ctx.font = '700 42px "Cinzel", Georgia, serif';
     ctx.fillStyle = grad;
     ctx.shadowColor = 'rgba(255, 216, 77, 0.85)';
@@ -594,6 +594,7 @@
   }
 
   function HeroThreeCanvas({ reducedMotion }) {
+    return null; /* hero art replaced by the spatial 3D canvas in fx.js */
     const mountRef = useRef(null);
 
     useEffect(() => {
@@ -913,36 +914,18 @@
      ========================================================================== */
 
   function VikingShieldLogo() {
-    return h(
-      'div',
-      { className: 'cp-brand__mark', 'aria-hidden': 'true' },
-      h(
-        'svg',
-        { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none' },
-        h('polygon', {
-          points: '12,1.6 21,6.7 21,17.3 12,22.4 3,17.3 3,6.7',
-          stroke: '#E0C58A',
-          strokeWidth: '1.7',
-          fill: 'rgba(201,164,92,0.16)',
-        }),
-        h('path', {
-          d: 'M12 4.5V19.5M8.5 8.5L12 12L15.5 8.5M8.5 15.5L12 12L15.5 15.5',
-          stroke: '#FFFFFF',
-          strokeWidth: '1.65',
-          strokeLinecap: 'round',
-          strokeLinejoin: 'round',
-        })
-      )
-    );
+    return h('div', { className: 'cp-brand__mark', 'aria-hidden': 'true' },
+      h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
+        h('path', { d: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16', stroke: '#fff', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' })));
   }
 
   function AboutVegvisirSchematic() {
     const [activeNode, setActiveNode] = useState(0);
     const nodes = [
-      { x: 220, y: 42, label: 'ᚲ CODING', detail: 'Algorithms & Software Forge' },
-      { x: 368, y: 165, label: 'ᛖ ENG // LAB', detail: 'Iterative Design & Prototyping' },
-      { x: 220, y: 288, label: 'ᛗ MATH', detail: 'Proofs & Quantitative Logic' },
-      { x: 72, y: 165, label: 'ᛊ SCIENCE', detail: 'Empirical Discovery & Inquiry' },
+      { x: 220, y: 42, label: 'CODING', detail: 'Algorithms & Software Forge' },
+      { x: 368, y: 165, label: 'ENG // LAB', detail: 'Iterative Design & Prototyping' },
+      { x: 220, y: 288, label: 'MATH', detail: 'Proofs & Quantitative Logic' },
+      { x: 72, y: 165, label: 'SCIENCE', detail: 'Empirical Discovery & Inquiry' },
     ];
 
     useEffect(() => {
@@ -978,7 +961,7 @@
           width: '100%',
           style: { height: 'auto' },
           role: 'img',
-          'aria-label': 'Interactive Norse Vegvisir STEM Compass Architecture Diagram',
+          'aria-label': 'Interactive STEM compass diagram',
         },
         h(
           'defs',
@@ -994,8 +977,8 @@
             'linearGradient',
             { id: 'cpVikingGold', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
             h('stop', { offset: '0%', stopColor: '#C89624' }),
-            h('stop', { offset: '50%', stopColor: '#E0C58A' }),
-            h('stop', { offset: '100%', stopColor: '#C9A45C' })
+            h('stop', { offset: '50%', stopColor: '#64A8FF' }),
+            h('stop', { offset: '100%', stopColor: '#0A84FF' })
           )
         ),
         h('circle', { cx: 220, cy: 165, r: 150, fill: 'url(#cpCompassGlow)' }),
@@ -1007,7 +990,7 @@
             cx: 220,
             cy: 165,
             r: 124,
-            stroke: 'rgba(201,164,92,0.34)',
+            stroke: 'rgba(10,132,255,0.34)',
             strokeWidth: 1.2,
             strokeDasharray: '8 6',
             fill: 'none',
@@ -1016,21 +999,21 @@
             cx: 220,
             cy: 165,
             r: 92,
-            stroke: 'rgba(224,197,138,0.2)',
+            stroke: 'rgba(100,168,255,0.2)',
             strokeWidth: 1,
             strokeDasharray: '2 8',
             fill: 'none',
           })
         ),
         // Animated Energy Spokes
-        h('line', { x1: 220, y1: 42, x2: 220, y2: 288, stroke: 'rgba(201,164,92,0.25)', strokeWidth: 1.4 }),
-        h('line', { x1: 72, y1: 165, x2: 368, y2: 165, stroke: 'rgba(201,164,92,0.25)', strokeWidth: 1.4 }),
+        h('line', { x1: 220, y1: 42, x2: 220, y2: 288, stroke: 'rgba(10,132,255,0.25)', strokeWidth: 1.4 }),
+        h('line', { x1: 72, y1: 165, x2: 368, y2: 165, stroke: 'rgba(10,132,255,0.25)', strokeWidth: 1.4 }),
         h('line', {
           x1: 220,
           y1: 42,
           x2: 220,
           y2: 288,
-          stroke: '#E0C58A',
+          stroke: '#64A8FF',
           strokeWidth: 1.6,
           className: 'cp-svg-flow',
         }),
@@ -1039,7 +1022,7 @@
           y1: 165,
           x2: 368,
           y2: 165,
-          stroke: '#E0C58A',
+          stroke: '#64A8FF',
           strokeWidth: 1.6,
           className: 'cp-svg-flow',
         }),
@@ -1053,7 +1036,7 @@
           strokeWidth: 2.2,
         }),
         h('text', { x: 220, y: 161, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'Cinzel', fontWeight: 900 }, 'CODEPATCH'),
-        h('text', { x: 220, y: 178, textAnchor: 'middle', fill: '#E0C58A', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'SBHS • STEM'),
+        h('text', { x: 220, y: 178, textAnchor: 'middle', fill: '#64A8FF', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'SBHS • STEM'),
         // Interactive Cardinal Nodes
         nodes.map((node, idx) => {
           const isHot = idx === activeNode;
@@ -1072,7 +1055,7 @@
               height: 32,
               rx: 8,
               fill: isHot ? 'rgba(229, 184, 63, 0.24)' : '#0E0C09',
-              stroke: isHot ? '#E0C58A' : 'rgba(201,164,92,0.55)',
+              stroke: isHot ? '#64A8FF' : 'rgba(10,132,255,0.55)',
               strokeWidth: isHot ? 1.8 : 1.2,
             }),
             h(
@@ -1081,7 +1064,7 @@
                 x: node.x,
                 y: node.y + 4,
                 textAnchor: 'middle',
-                fill: isHot ? '#FFFFFF' : '#E0C58A',
+                fill: isHot ? '#FFFFFF' : '#64A8FF',
                 fontSize: 10,
                 fontFamily: 'JetBrains Mono',
                 fontWeight: 700,
@@ -1105,7 +1088,7 @@
           },
         },
         h('span', null, 'Learn → Build → Collaborate'),
-        h('span', { style: { color: 'var(--cp-yellow)', fontFamily: 'var(--cp-font-mono)' } }, 'ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ')
+        h('span', { style: { color: 'var(--cp-yellow)', fontFamily: 'var(--cp-font-mono)' } }, 'ᚢ ᚦ ᚨ ᚱ ᚲ')
       )
     );
   }
@@ -1128,20 +1111,20 @@
               h('stop', { offset: '100%', stopColor: '#0A0907' })
             )
           ),
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: 'url(#csTermBg)', stroke: 'rgba(201,164,92,0.45)', strokeWidth: 1.4 }),
-          h('line', { x1: 16, y1: 48, x2: 344, y2: 48, stroke: 'rgba(201,164,92,0.2)' }),
-          h('circle', { cx: 34, cy: 32, r: 4.5, fill: '#C9A45C' }),
-          h('circle', { cx: 49, cy: 32, r: 4.5, fill: 'rgba(201,164,92,0.45)' }),
-          h('circle', { cx: 64, cy: 32, r: 4.5, fill: 'rgba(201,164,92,0.22)' }),
-          h('text', { x: 326, y: 36, textAnchor: 'end', fill: '#C9A45C', fontSize: 10, fontFamily: 'JetBrains Mono' }, 'RUNE_01 // ALGO.JS'),
-          h('text', { x: 34, y: 78, fill: '#E0C58A', fontSize: 12, fontFamily: 'JetBrains Mono' }, 'async function forgeSolution(input) {'),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: 'url(#csTermBg)', stroke: 'rgba(10,132,255,0.45)', strokeWidth: 1.4 }),
+          h('line', { x1: 16, y1: 48, x2: 344, y2: 48, stroke: 'rgba(10,132,255,0.2)' }),
+          h('circle', { cx: 34, cy: 32, r: 4.5, fill: '#0A84FF' }),
+          h('circle', { cx: 49, cy: 32, r: 4.5, fill: 'rgba(10,132,255,0.45)' }),
+          h('circle', { cx: 64, cy: 32, r: 4.5, fill: 'rgba(10,132,255,0.22)' }),
+          h('text', { x: 326, y: 36, textAnchor: 'end', fill: '#0A84FF', fontSize: 10, fontFamily: 'JetBrains Mono' }, 'RUNE_01 // ALGO.JS'),
+          h('text', { x: 34, y: 78, fill: '#64A8FF', fontSize: 12, fontFamily: 'JetBrains Mono' }, 'async function forgeSolution(input) {'),
           h('text', { x: 50, y: 103, fill: '#F5F2EB', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'const ast = parseSteps(input);'),
           h('text', { x: 50, y: 127, fill: '#A8A194', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'const optimized = reduceGraph(ast);'),
-          h('text', { x: 50, y: 151, fill: '#E0C58A', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'return deployToChapter(optimized);'),
-          h('text', { x: 34, y: 175, fill: '#E0C58A', fontSize: 12, fontFamily: 'JetBrains Mono' }, '}'),
-          h('rect', { x: 34, y: 192, width: 292, height: 26, rx: 6, fill: 'rgba(201,164,92,0.12)', stroke: 'rgba(224,197,138,0.35)' }),
-          h('circle', { cx: 50, cy: 205, r: 4, fill: '#E0C58A', className: 'cp-svg-pulse' }),
-          h('text', { x: 62, y: 209, fill: '#E0C58A', fontSize: 10, fontFamily: 'JetBrains Mono', fontWeight: 700 }, 'BUILD PASSED • O(N LOG N) VERIFIED')
+          h('text', { x: 50, y: 151, fill: '#64A8FF', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'return deployToChapter(optimized);'),
+          h('text', { x: 34, y: 175, fill: '#64A8FF', fontSize: 12, fontFamily: 'JetBrains Mono' }, '}'),
+          h('rect', { x: 34, y: 192, width: 292, height: 26, rx: 6, fill: 'rgba(10,132,255,0.12)', stroke: 'rgba(100,168,255,0.35)' }),
+          h('circle', { cx: 50, cy: 205, r: 4, fill: '#64A8FF', className: 'cp-svg-pulse' }),
+          h('text', { x: 62, y: 209, fill: '#64A8FF', fontSize: 10, fontFamily: 'JetBrains Mono', fontWeight: 700 }, 'BUILD PASSED • O(N LOG N) VERIFIED')
         )
       );
     }
@@ -1153,27 +1136,27 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Mathematics Harmonic Geometry' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(201,164,92,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(10,132,255,0.4)', strokeWidth: 1.4 }),
           h('line', { x1: 36, y1: 125, x2: 324, y2: 125, stroke: 'rgba(255,255,255,0.16)', strokeWidth: 1 }),
           h('line', { x1: 180, y1: 32, x2: 180, y2: 218, stroke: 'rgba(255,255,255,0.16)', strokeWidth: 1 }),
-          h('circle', { cx: 180, cy: 125, r: 66, fill: 'none', stroke: 'rgba(201,164,92,0.3)', strokeWidth: 1.2, strokeDasharray: '4 4' }),
+          h('circle', { cx: 180, cy: 125, r: 66, fill: 'none', stroke: 'rgba(10,132,255,0.3)', strokeWidth: 1.2, strokeDasharray: '4 4' }),
           h('path', {
             d: 'M 36 125 C 84 35, 132 35, 180 125 C 228 215, 276 215, 324 125',
             fill: 'none',
-            stroke: 'rgba(201,164,92,0.35)',
+            stroke: 'rgba(10,132,255,0.35)',
             strokeWidth: 2,
           }),
           h('path', {
             d: 'M 36 125 C 84 35, 132 35, 180 125 C 228 215, 276 215, 324 125',
             fill: 'none',
-            stroke: '#E0C58A',
+            stroke: '#64A8FF',
             strokeWidth: 2.6,
             className: 'cp-svg-flow',
           }),
-          h('circle', { cx: 108, cy: 58, r: 5, fill: '#E0C58A', className: 'cp-svg-pulse' }),
+          h('circle', { cx: 108, cy: 58, r: 5, fill: '#64A8FF', className: 'cp-svg-pulse' }),
           h('circle', { cx: 180, cy: 125, r: 5, fill: '#FFFFFF' }),
-          h('circle', { cx: 252, cy: 192, r: 5, fill: '#E0C58A', className: 'cp-svg-pulse' }),
-          h('text', { x: 34, y: 40, fill: '#E0C58A', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, 'ᛗ // HARMONIC PROOF & INVARIANTS')
+          h('circle', { cx: 252, cy: 192, r: 5, fill: '#64A8FF', className: 'cp-svg-pulse' }),
+          h('text', { x: 34, y: 40, fill: '#64A8FF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// HARMONIC PROOF & INVARIANTS')
         )
       );
     }
@@ -1185,24 +1168,24 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Engineering Structural Truss Blueprint' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(201,164,92,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(10,132,255,0.4)', strokeWidth: 1.4 }),
           h(
             'g',
             { className: 'cp-svg-spin-slow', style: { transformOrigin: '180px 128px' } },
-            h('circle', { cx: 180, cy: 128, r: 78, fill: 'none', stroke: 'rgba(201,164,92,0.28)', strokeWidth: 1.2, strokeDasharray: '10 6' })
+            h('circle', { cx: 180, cy: 128, r: 78, fill: 'none', stroke: 'rgba(10,132,255,0.28)', strokeWidth: 1.2, strokeDasharray: '10 6' })
           ),
           h('polygon', {
             points: '180,52 246,90 246,166 180,204 114,166 114,90',
-            fill: 'rgba(201,164,92,0.08)',
-            stroke: '#C9A45C',
+            fill: 'rgba(10,132,255,0.08)',
+            stroke: '#0A84FF',
             strokeWidth: 2,
           }),
-          h('line', { x1: 114, y1: 90, x2: 246, y2: 166, stroke: '#E0C58A', strokeWidth: 1.5, className: 'cp-svg-flow' }),
-          h('line', { x1: 246, y1: 90, x2: 114, y2: 166, stroke: '#E0C58A', strokeWidth: 1.5, className: 'cp-svg-flow' }),
-          h('line', { x1: 180, y1: 52, x2: 180, y2: 204, stroke: 'rgba(224,197,138,0.5)', strokeWidth: 1.4 }),
-          h('circle', { cx: 180, cy: 128, r: 16, fill: '#12100C', stroke: '#E0C58A', strokeWidth: 2 }),
-          h('circle', { cx: 180, cy: 128, r: 5, fill: '#E0C58A', className: 'cp-svg-pulse' }),
-          h('text', { x: 34, y: 40, fill: '#E0C58A', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, 'ᛖ // LOAD-BEARING PROTOTYPE CAD')
+          h('line', { x1: 114, y1: 90, x2: 246, y2: 166, stroke: '#64A8FF', strokeWidth: 1.5, className: 'cp-svg-flow' }),
+          h('line', { x1: 246, y1: 90, x2: 114, y2: 166, stroke: '#64A8FF', strokeWidth: 1.5, className: 'cp-svg-flow' }),
+          h('line', { x1: 180, y1: 52, x2: 180, y2: 204, stroke: 'rgba(100,168,255,0.5)', strokeWidth: 1.4 }),
+          h('circle', { cx: 180, cy: 128, r: 16, fill: '#12100C', stroke: '#64A8FF', strokeWidth: 2 }),
+          h('circle', { cx: 180, cy: 128, r: 5, fill: '#64A8FF', className: 'cp-svg-pulse' }),
+          h('text', { x: 34, y: 40, fill: '#64A8FF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// LOAD-BEARING PROTOTYPE CAD')
         )
       );
     }
@@ -1214,7 +1197,7 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Technology Distributed Mesh' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(201,164,92,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(10,132,255,0.4)', strokeWidth: 1.4 }),
           [
             { x1: 136, y1: 108, x2: 68, y2: 68 },
             { x1: 224, y1: 108, x2: 292, y2: 68 },
@@ -1224,16 +1207,16 @@
             h(
               Fragment,
               { key: i },
-              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: 'rgba(201,164,92,0.28)', strokeWidth: 1.6 }),
-              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: '#E0C58A', strokeWidth: 1.8, className: 'cp-svg-flow' }),
-              h('circle', { cx: edge.x2, cy: edge.y2, r: 12, fill: '#14110C', stroke: '#E0C58A', strokeWidth: 1.8 }),
-              h('circle', { cx: edge.x2, cy: edge.y2, r: 4, fill: '#E0C58A', className: 'cp-svg-pulse' })
+              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: 'rgba(10,132,255,0.28)', strokeWidth: 1.6 }),
+              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: '#64A8FF', strokeWidth: 1.8, className: 'cp-svg-flow' }),
+              h('circle', { cx: edge.x2, cy: edge.y2, r: 12, fill: '#14110C', stroke: '#64A8FF', strokeWidth: 1.8 }),
+              h('circle', { cx: edge.x2, cy: edge.y2, r: 4, fill: '#64A8FF', className: 'cp-svg-pulse' })
             )
           ),
-          h('rect', { x: 134, y: 94, width: 92, height: 68, rx: 12, fill: 'rgba(201,164,92,0.16)', stroke: '#E0C58A', strokeWidth: 2 }),
+          h('rect', { x: 134, y: 94, width: 92, height: 68, rx: 12, fill: 'rgba(10,132,255,0.16)', stroke: '#64A8FF', strokeWidth: 2 }),
           h('text', { x: 180, y: 125, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 700 }, 'CORE // ᛏ'),
-          h('text', { x: 180, y: 143, textAnchor: 'middle', fill: '#E0C58A', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'ACTIVE MESH'),
-          h('text', { x: 34, y: 40, fill: '#E0C58A', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, 'ᛏ // EMERGING SYSTEMS TOPOLOGY')
+          h('text', { x: 180, y: 143, textAnchor: 'middle', fill: '#64A8FF', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'ACTIVE MESH'),
+          h('text', { x: 34, y: 40, fill: '#64A8FF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// EMERGING SYSTEMS TOPOLOGY')
         )
       );
     }
@@ -1244,13 +1227,13 @@
       h(
         'svg',
         { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Science Quantum Orbital Model' },
-        h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(201,164,92,0.4)', strokeWidth: 1.4 }),
-        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(-26 180 130)', fill: 'none', stroke: '#C9A45C', strokeWidth: 1.6, className: 'cp-svg-flow' }),
-        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(26 180 130)', fill: 'none', stroke: 'rgba(224,197,138,0.75)', strokeWidth: 1.6, className: 'cp-svg-flow' }),
+        h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(10,132,255,0.4)', strokeWidth: 1.4 }),
+        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(-26 180 130)', fill: 'none', stroke: '#0A84FF', strokeWidth: 1.6, className: 'cp-svg-flow' }),
+        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(26 180 130)', fill: 'none', stroke: 'rgba(100,168,255,0.75)', strokeWidth: 1.6, className: 'cp-svg-flow' }),
         h('ellipse', { cx: 180, cy: 130, rx: 36, ry: 92, fill: 'none', stroke: 'rgba(255,255,255,0.28)', strokeWidth: 1.3 }),
-        h('circle', { cx: 180, cy: 130, r: 22, fill: 'rgba(224,197,138,0.18)', className: 'cp-svg-pulse' }),
-        h('circle', { cx: 180, cy: 130, r: 11, fill: '#E0C58A' }),
-        h('text', { x: 34, y: 40, fill: '#E0C58A', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, 'ᛊ // EMPIRICAL DISCOVERY LAB')
+        h('circle', { cx: 180, cy: 130, r: 22, fill: 'rgba(100,168,255,0.18)', className: 'cp-svg-pulse' }),
+        h('circle', { cx: 180, cy: 130, r: 11, fill: '#64A8FF' }),
+        h('text', { x: 34, y: 40, fill: '#64A8FF', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// EMPIRICAL DISCOVERY LAB')
       )
     );
   }
@@ -1279,8 +1262,8 @@
         --cp-bg: #060608;
         --cp-bg-elev: #0E0D10;
         --cp-bg-card: rgba(17, 15, 13, 0.76);
-        --cp-gold: #C9A45C;
-        --cp-yellow: #E0C58A;
+        --cp-gold: #0A84FF;
+        --cp-yellow: #64A8FF;
         --cp-text: #F7F4ED;
         --cp-muted: #A69F92;
         --cp-border: rgba(229, 184, 63, 0.2);
@@ -1345,7 +1328,7 @@
         top: 0;
         left: 0;
         height: 2.5px;
-        background: linear-gradient(90deg, #C89624, #E0C58A, #FFF4D2);
+        background: linear-gradient(90deg, #C89624, #64A8FF, #FFF4D2);
         box-shadow: 0 0 12px rgba(255, 216, 77, 0.85);
         z-index: 100;
         transform-origin: left center;
@@ -1475,7 +1458,7 @@
       .cp-btn:hover { transform: translateY(-2px); }
       .cp-btn:active { transform: translateY(0); }
       .cp-btn--gold {
-        background: linear-gradient(135deg, #C9A45C 0%, #E0C58A 55%, #F0C44B 100%);
+        background: linear-gradient(135deg, #0A84FF 0%, #64A8FF 55%, #F0C44B 100%);
         color: #120E05;
         box-shadow: 0 10px 28px rgba(229, 184, 63, 0.3);
       }
@@ -1617,7 +1600,7 @@
         border-color: var(--cp-yellow);
         color: #120E05;
         font-weight: 700;
-        background: linear-gradient(135deg, #C9A45C 0%, #E0C58A 100%);
+        background: linear-gradient(135deg, #0A84FF 0%, #64A8FF 100%);
         box-shadow: 0 8px 22px rgba(229, 184, 63, 0.28);
       }
       .cp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
@@ -1644,7 +1627,7 @@
         font-weight: 900;
         font-size: 0.96rem;
         color: #120E05;
-        background: linear-gradient(135deg, #C9A45C 0%, #E0C58A 100%);
+        background: linear-gradient(135deg, #0A84FF 0%, #64A8FF 100%);
         box-shadow: 0 6px 18px rgba(229, 184, 63, 0.28);
         flex-shrink: 0;
       }
@@ -1758,8 +1741,8 @@
             h(
               'span',
               null,
-              h('span', { className: 'cp-brand__title' }, 'CODEPATCH STEM'),
-              h('span', { className: 'cp-brand__sub' }, 'SBHS VIKINGS CHAPTER')
+              h('span', { className: 'cp-brand__title' }, 'CodePatch STEM'),
+              h('span', { className: 'cp-brand__sub' }, 'South Brunswick')
             )
           ),
           h(
@@ -1817,7 +1800,7 @@
           h(
             'div',
             { className: 'cp-hero__badge cp-hero__stagger-1' },
-            h('span', null, 'ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ'),
+            h('span', { className: 'cp-dot', 'aria-hidden': 'true' }),
             h('span', null, 'South Brunswick High School • Featured chapter')
           ),
           (() => { let n = 0; return h('h1', { className: 'cp-hero__title', 'aria-label': 'Forge your path in STEM' }, ['Forge', 'your', 'path', 'in', 'STEM'].map((w, i) => h('span', { key: w, className: 'nx-w', 'aria-hidden': 'true' }, Array.from(w).map((c, j) => h('span', { key: j, className: 'nx-c', style: { '--c': n++ } }, c)), i < 4 ? h('span', { className: 'nx-sp' }, '\u00a0') : null))); })(),
@@ -1829,7 +1812,7 @@
           h(
             'div',
             { className: 'cp-hero__actions cp-hero__stagger-4' },
-            h('a', { href: '#stem', className: 'cp-btn cp-btn--gold' }, 'Explore STEM Runes'),
+            h('a', { href: '#stem', className: 'cp-btn cp-btn--gold' }, 'Explore STEM'),
             h('a', { href: '#contact', className: 'cp-btn cp-btn--outline' }, 'Join the Chapter')
           )
         )
@@ -1850,7 +1833,7 @@
           h(
             'div',
             null,
-            h('span', { className: 'cp-eyebrow' }, 'Mission and compass'),
+            h('span', { className: 'cp-eyebrow' }, 'Our mission'),
             h('h2', { className: 'cp-heading' }, 'Built by Students, Driven by Curiosity'),
             h(
               'p',
@@ -1885,9 +1868,9 @@
                 'div',
                 { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' } },
                 h('span', { style: { fontFamily: 'var(--cp-font-mono)', fontSize: '0.78rem', color: 'var(--cp-gold)' } }, 'STAGE ' + stage.num),
-                h('span', { className: 'cp-rune-pill' }, stage.rune)
+                null
               ),
-              h('h3', { style: { fontFamily: 'var(--cp-font-display)', margin: '0 0 0.5rem', fontSize: '1.28rem' } }, stage.title),
+              h('h3', { style: { margin: '0 0 0.5rem', fontSize: '1.28rem' } }, stage.title),
               h('p', { style: { margin: 0, color: 'var(--cp-muted)', fontSize: '0.94rem' } }, stage.desc)
             )
           )
@@ -1909,12 +1892,12 @@
       h(
         'div',
         { className: 'cp-container cp-reveal' },
-        h('span', { className: 'cp-eyebrow' }, 'Five runes of discovery'),
+        h('span', { className: 'cp-eyebrow' }, 'Five disciplines'),
         h('h2', { className: 'cp-heading' }, 'STEM Dimensions'),
         h(
           'p',
           { className: 'cp-lead' },
-          'Select any discipline rune below to inspect how South Brunswick High School Vikings apply theory to practical experimentation.'
+          'Pick a discipline to see how South Brunswick students turn theory into hands-on projects.'
         ),
         h(
           'div',
@@ -1930,7 +1913,7 @@
                 className: 'cp-tab' + (item.id === active.id ? ' is-active' : ''),
                 onClick: () => setSelectedId(item.id),
               },
-              item.rune + '  ' + item.short
+              item.short
             )
           )
         ),
@@ -1941,7 +1924,7 @@
             'div',
             null,
             h('span', { className: 'cp-eyebrow' }, active.code),
-            h('h3', { style: { fontFamily: 'var(--cp-font-display)', fontSize: '1.85rem', margin: '0 0 0.65rem' } }, active.name),
+            h('h3', { style: { fontSize: '1.85rem', margin: '0 0 0.65rem' } }, active.name),
             h('p', { style: { color: 'var(--cp-yellow)', fontWeight: 600, margin: '0 0 0.9rem' } }, active.tagline),
             h('p', { style: { color: 'var(--cp-muted)', margin: 0 } }, active.description),
             h(
@@ -2006,9 +1989,9 @@
                 'div',
                 { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' } },
                 h('span', { className: 'cp-eyebrow', style: { marginBottom: 0 } }, dept.tag),
-                h('span', { style: { color: 'var(--cp-yellow)', fontSize: '1.1rem' } }, dept.rune)
+                null
               ),
-              h('h3', { style: { fontFamily: 'var(--cp-font-display)', margin: '0 0 0.45rem', fontSize: '1.18rem' } }, dept.title),
+              h('h3', { style: { margin: '0 0 0.45rem', fontSize: '1.18rem' } }, dept.title),
               h('p', { style: { margin: 0, color: 'var(--cp-muted)', fontSize: '0.9rem' } }, dept.desc)
             )
           )
@@ -2467,7 +2450,7 @@
           h(
             SpotlightCard,
             null,
-            h('h3', { style: { fontFamily: 'var(--cp-font-display)', marginTop: 0, fontSize: '1.35rem' } }, 'Frequently Asked Questions'),
+            h('h3', { style: { marginTop: 0, fontSize: '1.35rem' } }, 'Frequently Asked Questions'),
             FAQ_ITEMS.map((item, idx) =>
               h(
                 'div',
