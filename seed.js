@@ -149,12 +149,12 @@ module.exports = {
   ],
   "faq": [
     {
-      "q": "What is CodePatch STEM?",
+      "q": "What is Kilque STEM?",
       "a": "An organization that promotes accessible STEM education through computer science, mathematics, engineering, technology, student collaboration, workshops, and educational initiatives."
     },
     {
       "q": "What is a chapter?",
-      "a": "A school-based group of CodePatch STEM members. South Brunswick High School is our featured chapter."
+      "a": "A school-based group of Kilque STEM members. South Brunswick High School is our featured chapter."
     },
     {
       "q": "Do you run workshops?",
