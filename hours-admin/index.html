@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Klique admin</title>
+<title>Klique hours admin</title>
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <main id="login" class="login" hidden>
   <form id="loginForm" class="panel">
-    <h1>Klique admin</h1>
-    <p class="hint">Sign in to manage events, RSVPs and applications.</p>
+    <h1>Klique hours</h1>
+    <p class="hint">Sign in with the same admin password as the main Klique admin.</p>
     <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
     <p class="err" id="loginErr" role="alert"></p>
     <button class="btn" type="submit">Sign in</button>
@@ -20,9 +20,10 @@
 
 <div id="app" class="shell" hidden>
   <header class="top">
-    <h1>Klique <span>admin</span></h1>
+    <h1>Klique <span>hours</span></h1>
     <span class="grow"></span>
-    <a class="link" href="/" target="_blank" rel="noopener">View site</a>
+    <a class="link" href="/hours/" target="_blank" rel="noopener">View leaderboard</a>
+    <a class="link" href="/admin/">Main admin</a>
     <button class="btn btn--ghost btn--sm" id="logout" type="button">Sign out</button>
   </header>
   <nav id="tabs" class="side" aria-label="Sections"></nav>
