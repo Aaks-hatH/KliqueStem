@@ -39,7 +39,7 @@
     { id: 'about', label: 'About' },
     { id: 'stem', label: 'STEM' },
     { id: 'chapter', label: 'Our Chapter' },
-    { id: 'team', label: 'Our Team' },
+    { id: 'team', label: 'Our Leadership' },
     { id: 'events', label: 'Events' },
     { id: 'contact', label: 'Contact' },
   ];
@@ -68,30 +68,6 @@
         'Find the pattern, test whether it holds, then look for where it breaks. Our mathematics track sharpens proof-based reasoning and collaborative problem-solving.',
       topics: ['Mathematical Reasoning', 'Problem-Solving', 'Pattern Exploration', 'Quantitative Logic', 'Peer Practice'],
       diagramType: 'math',
-    },
-    {
-      id: 'eng',
-      code: 'Ehwaz, steady partnership',
-      rune: 'ᛖ',
-      name: 'Engineering',
-      short: 'Engineering',
-      tagline: 'Design thinking, technical problem-solving, and practical experimentation.',
-      description:
-        'Sketch it, build it, test it, and fix what fails. Members apply iterative engineering design to turn raw concepts into resilient, working prototypes.',
-      topics: ['Design Thinking', 'Technical Problem-Solving', 'Practical Experimentation', 'Prototyping', 'Iteration'],
-      diagramType: 'eng',
-    },
-    {
-      id: 'tech',
-      code: 'Tiwaz, the guiding star',
-      rune: 'ᛏ',
-      name: 'Technology',
-      short: 'Technology',
-      tagline: 'Exploring emerging technologies and digital innovation.',
-      description:
-        'Look at what is new, ask what it is good for, and try it. Students investigate modern tools, digital platforms, and emerging technical workflows.',
-      topics: ['Emerging Technologies', 'Digital Innovation', 'Hands-On Trials', 'Modern Tooling', 'Applied Systems'],
-      diagramType: 'tech',
     },
     {
       id: 'sci',
@@ -173,7 +149,7 @@
     {
       id: 'member-01',
       name: 'Srijeet Ghosh',
-      roles: ['Chapter President'],
+      roles: [],
       departments: [],
       isPresident: true,
     },
@@ -298,7 +274,7 @@
   const FAQ_ITEMS = [
     {
       q: 'What is Klique STEM?',
-      a: 'An organization that promotes accessible STEM education through computer science, mathematics, engineering, technology, student collaboration, workshops, and educational initiatives.',
+      a: 'An organization that promotes accessible STEM education through computer science, mathematics, science, student collaboration, workshops, and educational initiatives.',
     },
     {
       q: 'What is a chapter?',
@@ -1807,7 +1783,7 @@
           h(
             'p',
             { className: 'cp-hero__desc cp-hero__stagger-3' },
-            'Accessible STEM education powered by student collaboration across computer science, mathematics, engineering, technology, and scientific discovery.'
+            'Accessible STEM education powered by student collaboration across computer science, mathematics, and scientific discovery.'
           ),
           h(
             'div',
@@ -1892,7 +1868,7 @@
       h(
         'div',
         { className: 'cp-container cp-reveal' },
-        h('span', { className: 'cp-eyebrow' }, 'Five disciplines'),
+        h('span', { className: 'cp-eyebrow' }, 'Three disciplines'),
         h('h2', { className: 'cp-heading' }, 'STEM Dimensions'),
         h(
           'p',
@@ -2015,8 +1991,8 @@
       h(
         'div',
         { className: 'cp-container cp-reveal' },
-        h('span', { className: 'cp-eyebrow' }, 'Chapter roster'),
-        h('h2', { className: 'cp-heading' }, 'Our Team'),
+        h('span', { className: 'cp-eyebrow' }, 'Chapter leadership'),
+        h('h2', { className: 'cp-heading' }, 'Our Leadership'),
         h('p', { className: 'cp-lead' }, DEPARTMENT_DESCRIPTIONS[deptFilter] || DEPARTMENT_DESCRIPTIONS.All),
         h(
           'div',
@@ -2050,7 +2026,7 @@
                   null,
                   h('h3', { style: { margin: 0, fontSize: '1.06rem', fontWeight: 700 } }, member.name),
                   member.isPresident
-                    ? h('span', { className: 'cp-badge-gold', style: { marginTop: '0.28rem' } }, 'CHAPTER PRESIDENT')
+                    ? h('span', { className: 'cp-badge-gold', style: { marginTop: '0.28rem' } }, 'CO-FOUNDER & PRESIDENT')
                     : null
                 )
               ),
@@ -2060,7 +2036,7 @@
                     { style: { fontSize: '0.86rem', color: 'var(--cp-yellow)', fontWeight: 600 } },
                     member.roles.join(' • ')
                   )
-                : h('div', { style: { fontSize: '0.84rem', color: 'var(--cp-muted)' } }, 'Chapter Member'),
+                : member.isPresident ? null : h('div', { style: { fontSize: '0.84rem', color: 'var(--cp-muted)' } }, 'Chapter Member'),
               member.departments.length > 0
                 ? h(
                     'div',
