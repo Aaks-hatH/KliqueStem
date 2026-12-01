@@ -78,6 +78,7 @@ const CFG = {
       ['description', 'Description', 'area'], ['startsAt', 'Starts', 'datetime', false, 'Needed for calendar invites and for hiding the RSVP button once the event is over. Times are US Eastern.'],
       ['durationMins', 'Length (minutes)', 'number'], ['date', 'Date text (optional)', 'text', false, 'Leave blank to show the date from "Starts". Fill in to override, for example "Every Thursday".'], ['time', 'Time text (optional)', 'text'],
       ['location', 'Location', 'text'], ['note', 'Note', 'area'],
+      ['rsvpUrl', 'RSVP link (optional)', 'text', false, 'Paste a full link like https://planitapp.onrender.com/discover/rogue-ai-klique-stem to send the RSVP button there (opens in a new tab). Leave blank to use the built-in RSVP form.'],
       ['rsvpEnabled', 'Accept RSVPs for this event', 'bool'], ['capacity', 'Capacity (people, 0 = unlimited)', 'number', false, 'When full, new sign-ups join a waitlist and are promoted automatically if someone cancels.'],
       ['published', 'Show on the public site', 'bool', false, 'Untick to keep it as a draft.'],
     ], defaults: { published: true, durationMins: 60, capacity: 0 } },
