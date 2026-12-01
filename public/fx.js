@@ -1,4 +1,4 @@
-/* CodePatch STEM — FX layer (no dependencies). Replaces norse-fx.js.
+/* Kilque STEM — FX layer (no dependencies). Replaces norse-fx.js.
    1. Agentic build intro: a team of named cursors drags components onto a canvas and builds the page
    2. Spatial 3D canvas: scroll walks you through a perspective world, sections fly in depth
    3. Liquid cursor: gooey metaball cursor with hover morphing + magnetic buttons */
@@ -16,7 +16,7 @@
   /* ---------- Tab icon ---------- */
   try {
     var c = d.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
-    var g = x.createLinearGradient(0, 0, 64, 64); g.addColorStop(0, '#7c6cff'); g.addColorStop(1, '#22d3ee');
+    var g = x.createLinearGradient(0, 0, 64, 64); g.addColorStop(0, '#3d7bff'); g.addColorStop(1, '#ffd21a');
     x.fillStyle = g; x.beginPath(); x.moveTo(18, 2); x.lineTo(46, 2); x.quadraticCurveTo(62, 2, 62, 18); x.lineTo(62, 46); x.quadraticCurveTo(62, 62, 46, 62);
     x.lineTo(18, 62); x.quadraticCurveTo(2, 62, 2, 46); x.lineTo(2, 18); x.quadraticCurveTo(2, 2, 18, 2); x.fill();
     x.strokeStyle = '#fff'; x.lineWidth = 6; x.lineCap = x.lineJoin = 'round';
@@ -60,23 +60,23 @@
       { k: 'b1', box: [6, 52, 16, 8], chip: '<Button />', size: 'Hug × 32', html: '<div class="ag-b" style="color:#000;background:#fff;padding:.25em .9em;border-radius:99px">Explore</div>' },
       { k: 'b2', box: [24, 52, 16, 8], chip: '<Button ghost />', size: 'Hug × 32', html: '<div class="ag-b" style="color:#fff;border:1px solid rgba(255,255,255,.3);padding:.25em .9em;border-radius:99px">Join</div>' },
       { k: 'orb', box: [68, 15, 26, 45], chip: '<3D Scene />', size: '280 × 280', html: '<div class="ag-orb"></div>' },
-      { k: 'c1', box: [6, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#7c6cff', '#b4a9ff', 'Code') },
-      { k: 'c2', box: [36, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#22d3ee', '#ff6bd6', 'Math') },
-      { k: 'c3', box: [66, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#ffb547', '#ff7ab6', 'Science') },
-      { k: 'foot', box: [2, 92.5, 96, 5], chip: '<Footer />', size: 'Fill × 24', html: '<div class="ag-foot"><span>CodePatch STEM</span><span>South Brunswick, NJ</span></div>' }
+      { k: 'c1', box: [6, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#3d7bff', '#8fb8ff', 'Code') },
+      { k: 'c2', box: [36, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#ffd21a', '#ffe27a', 'Math') },
+      { k: 'c3', box: [66, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#ffc72c', '#ffb800', 'Science') },
+      { k: 'foot', box: [2, 92.5, 96, 5], chip: '<Footer />', size: 'Fill × 24', html: '<div class="ag-foot"><span>Kilque STEM</span><span>South Brunswick, NJ</span></div>' }
     ];
     function card(a, b, t) { return '<div class="ag-card"><div class="ag-ico" style="background:linear-gradient(135deg,' + a + ',' + b + ')"></div><h6>' + t + '</h6><span class="ag-l"></span><span class="ag-l" style="width:55%"></span></div>'; }
     var AGENTS = [
-      { name: 'Layout', color: '#7c6cff', slots: ['nav', 'orb'] },
-      { name: 'Copy', color: '#34e3b0', slots: ['title', 'sub', 'c1'] },
-      { name: 'Style', color: '#22d3ee', slots: ['b1', 'b2', 'c2'] },
-      { name: 'Motion', color: '#ffb547', slots: ['foot', 'c3'] }
+      { name: 'Layout', color: '#3d7bff', slots: ['nav', 'orb'] },
+      { name: 'Copy', color: '#ffd21a', slots: ['title', 'sub', 'c1'] },
+      { name: 'Style', color: '#ffd21a', slots: ['b1', 'b2', 'c2'] },
+      { name: 'Motion', color: '#ffc72c', slots: ['foot', 'c3'] }
     ];
 
     /* stage */
     var stage = el('div', 'ag-stage');
     var frame = el('div', 'ag-frame');
-    var bar = el('div', 'ag-bar', '<i></i><i></i><i></i><span class="ag-url">codepatch.stem / build</span><span class="ag-agents"></span>');
+    var bar = el('div', 'ag-bar', '<i></i><i></i><i></i><span class="ag-url">kilque.stem / build</span><span class="ag-agents"></span>');
     var agWrap = bar.querySelector('.ag-agents');
     AGENTS.forEach(function (a) { var s = el('span', '', a.name[0]); s.style.background = a.color; agWrap.appendChild(s); });
     var fb = el('div', 'ag-body');
@@ -193,7 +193,7 @@
 
     var L = 4200, stars = [], boxes = [], i;
     for (i = 0; i < (fine ? 420 : 200); i++) stars.push({ x: rand(-2200, 2200), y: rand(-1200, 1200), z: rand(0, L), h: Math.random() });
-    for (i = 0; i < 16; i++) boxes.push({ x: (i % 2 ? 1 : -1) * rand(420, 1000), y: rand(-240, 160), z: (i / 16) * L + rand(0, 120), w: rand(140, 300), h: rand(200, 560), t: rand(0, 6.28), s: rand(0.1, 0.35), hue: 235 + i * 8 });
+    for (i = 0; i < 16; i++) boxes.push({ x: (i % 2 ? 1 : -1) * rand(420, 1000), y: rand(-240, 160), z: (i / 16) * L + rand(0, 120), w: rand(140, 300), h: rand(200, 560), t: rand(0, 6.28), s: rand(0.1, 0.35), hue: (i % 3 === 0 ? 46 : 214 + (i % 5) * 4) });
 
     var camZ = 0, camX = 0, camY = 0, yaw = 0, vel = 0, sScroll = 0, prevZ = 0;
     var hud = el('div'); hud.id = 'sp-hud'; body.appendChild(hud);
@@ -229,18 +229,18 @@
         if (rz < 30) return null;
         return [cx + rx * f / rz, cy + (wy - camY) * f / rz, rz];
       }
-      ctx.fillStyle = '#050507'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#040816'; ctx.fillRect(0, 0, W, H);
       /* soft color nebula that drifts with the scroll */
-      var hue = 255 + Math.sin(camZ * 0.0005) * 45;
+      var hue = 222 + Math.sin(camZ * 0.0005) * 14;
       var gr = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.7);
-      gr.addColorStop(0, 'hsla(' + hue + ',90%,45%,0.20)'); gr.addColorStop(0.5, 'hsla(' + (hue + 60) + ',80%,30%,0.08)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      gr.addColorStop(0, 'hsla(' + hue + ',90%,45%,0.20)'); gr.addColorStop(0.5, 'hsla(' + (hue - 170) + ',95%,50%,0.07)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
 
       /* grid floor + ceiling */
       ctx.lineWidth = dpr; var k, p1, p2, side;
       for (side = -1; side <= 1; side += 2) {
         var gy = 300 * side - 0;
-        ctx.strokeStyle = 'rgba(180,169,255,' + (side > 0 ? 0.20 : 0.09) + ')'; ctx.beginPath();
+        ctx.strokeStyle = 'rgba(143, 184, 255,' + (side > 0 ? 0.20 : 0.09) + ')'; ctx.beginPath();
         for (k = -14; k <= 14; k++) {
           p1 = P(k * 240 - camX, gy, 60); p2 = P(k * 240 - camX, gy, 3400);
           if (p1 && p2) { ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); }
@@ -281,7 +281,7 @@
         var pr = P(s.x - camX, s.y, zz); if (!pr) continue;
         if (pr[0] < 0 || pr[0] > W || pr[1] < 0 || pr[1] > H) continue;
         var al = clamp(1 - zz / L, 0, 1), sz = (0.4 + al * 1.8) * dpr;
-        ctx.fillStyle = s.h > 0.82 ? 'rgba(34,211,238,' + (al * 0.9).toFixed(2) + ')' : s.h > 0.6 ? 'rgba(180,169,255,' + (al * 0.9).toFixed(2) + ')' : 'rgba(255,255,255,' + (al * 0.8).toFixed(2) + ')';
+        ctx.fillStyle = s.h > 0.82 ? 'rgba(255, 210, 26,' + (al * 0.9).toFixed(2) + ')' : s.h > 0.6 ? 'rgba(143, 184, 255,' + (al * 0.9).toFixed(2) + ')' : 'rgba(255,255,255,' + (al * 0.8).toFixed(2) + ')';
         if (Math.abs(vel) > 3) {
           var tr = P(s.x - camX, s.y, zz + clamp(vel, -90, 90) * 3);
           if (tr) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = sz; ctx.beginPath(); ctx.moveTo(pr[0], pr[1]); ctx.lineTo(tr[0], tr[1]); ctx.stroke(); continue; }
