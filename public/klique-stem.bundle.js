@@ -2142,12 +2142,14 @@
       h('dl', { className: 'ev-facts' },
         [['Date', ev.date], ['Time', ev.time], ['Location', ev.location]].filter(([, v]) => v).map(([k, v]) => h('div', { key: k }, h('dt', null, k), h('dd', null, v)))),
       ev.note ? h('p', { className: 'ev-note' }, ev.note) : null,
-      ev.rsvpEnabled && !ev.past ? h('div', { className: 'ev-rsvp' },
-        ev.capacity && !ev.past ? h('div', { className: 'ev-meter' },
+      (ev.rsvpEnabled || ev.rsvpUrl) && !ev.past ? h('div', { className: 'ev-rsvp' },
+        ev.capacity && !ev.past && !ev.rsvpUrl ? h('div', { className: 'ev-meter' },
           h('div', { className: 'ev-meter__bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': ev.capacity, 'aria-valuenow': ev.capacity - ev.spotsLeft, 'aria-label': 'Spots filled' }, h('i', { style: { width: pct + '%' }, className: ev.full ? 'is-full' : pct >= 80 ? 'is-low' : '' })),
           h('span', { className: 'ev-meter__txt' }, ev.full ? 'Full · waitlist open' : ev.spotsLeft + (ev.spotsLeft === 1 ? ' spot left' : ' spots left'))) : null,
         h('div', { className: 'ev-actions' },
-          !ev.past ? h('button', { type: 'button', className: 'cp-btn ' + (ev.full ? 'cp-btn--outline' : 'cp-btn--gold'), onClick: () => onRsvp(ev) }, ev.full ? 'Join waitlist' : 'RSVP') : null,
+          !ev.past ? (ev.rsvpUrl
+            ? h('a', { className: 'cp-btn cp-btn--gold', href: ev.rsvpUrl, target: '_blank', rel: 'noopener noreferrer' }, 'RSVP')
+            : h('button', { type: 'button', className: 'cp-btn ' + (ev.full ? 'cp-btn--outline' : 'cp-btn--gold'), onClick: () => onRsvp(ev) }, ev.full ? 'Join waitlist' : 'RSVP')) : null,
           cal && !ev.past ? h('a', { className: 'ev-cal', href: cal, target: '_blank', rel: 'noopener noreferrer' }, 'Add to calendar') : null)) : null);
   }
 
