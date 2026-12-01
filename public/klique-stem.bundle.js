@@ -30,7 +30,7 @@
      ========================================================================== */
 
   const SOCIAL_LINKS = {
-    instagram: 'https://www.instagram.com/sbcodepatch/',
+    instagram: 'https://www.instagram.com/klique_stem/',
     youtube: 'https://www.youtube.com/@SBCPS-Chapter',
   };
 
