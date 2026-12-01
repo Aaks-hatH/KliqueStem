@@ -1822,12 +1822,12 @@
               h(
                 'a',
                 { href: SOCIAL_LINKS.instagram, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--outline' },
-                'Instagram @sbcodepatch'
+                'Instagram @klique_stem'
               ),
               h(
                 'a',
                 { href: SOCIAL_LINKS.youtube, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--outline' },
-                'YouTube @SBCPS-Chapter'
+                'YouTube @Klique-Stem'
               )
             )
           ),
