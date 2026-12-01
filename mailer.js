@@ -3,7 +3,7 @@
    Docs: https://developers.brevo.com/reference/sendtransacemail
    If BREVO_API_KEY is not set, emails are skipped (and logged) so the site still works in development. */
 
-const { BREVO_API_KEY, MAIL_FROM, MAIL_FROM_NAME = 'Kilque STEM', ADMIN_EMAIL = '', MAIL_REPLY_TO, TIMEZONE = 'America/New_York' } = process.env;
+const { BREVO_API_KEY, MAIL_FROM, MAIL_FROM_NAME = 'Klique STEM', ADMIN_EMAIL = '', MAIL_REPLY_TO, TIMEZONE = 'America/New_York' } = process.env;
 
 const adminRecipients = () => ADMIN_EMAIL.split(',').map((s) => s.trim()).filter((s) => /^\S+@\S+\.\S+$/.test(s));
 const configured = () => !!(BREVO_API_KEY && MAIL_FROM);
@@ -50,7 +50,7 @@ function ics(ev, uid) {
   const end = new Date(start.getTime() + (ev.durationMins || 60) * 60000);
   const z = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const t = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, (c) => '\\' + c).replace(/\r?\n/g, '\\n');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kilque STEM//RSVP//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${uid}@kilque-stem`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${t(ev.title)}`, `LOCATION:${t(ev.location)}`, `DESCRIPTION:${t(ev.description)}`, 'END:VEVENT', 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Klique STEM//RSVP//EN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${uid}@klique-stem`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`, `SUMMARY:${t(ev.title)}`, `LOCATION:${t(ev.location)}`, `DESCRIPTION:${t(ev.description)}`, 'END:VEVENT', 'END:VCALENDAR'];
   return Buffer.from(lines.join('\r\n')).toString('base64');
 }
 
@@ -58,9 +58,9 @@ function ics(ev, uid) {
 const shell = (title, inner) => `<!doctype html><html><body style="margin:0;background:#0b0a09;padding:24px 12px;font-family:Segoe UI,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;background:#14110e;border:1px solid #4a3c17;border-radius:14px">
-<tr><td style="padding:22px 28px;border-bottom:1px solid #4a3c17;color:#e5b83f;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Kilque STEM &middot; South Brunswick</td></tr>
+<tr><td style="padding:22px 28px;border-bottom:1px solid #4a3c17;color:#e5b83f;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:700">Klique STEM &middot; South Brunswick</td></tr>
 <tr><td style="padding:28px;color:#f1ede4;font-size:16px;line-height:1.6"><h1 style="margin:0 0 14px;font-size:22px;color:#ffd84d">${esc(title)}</h1>${inner}</td></tr>
-<tr><td style="padding:16px 28px;border-top:1px solid #4a3c17;color:#8f877a;font-size:12px">Sent by Kilque STEM. If this wasn't you, you can ignore this email.</td></tr>
+<tr><td style="padding:16px 28px;border-top:1px solid #4a3c17;color:#8f877a;font-size:12px">Sent by Klique STEM. If this wasn't you, you can ignore this email.</td></tr>
 </table></td></tr></table></body></html>`;
 const btn = (href, label, color = '#e5b83f') => `<a href="${esc(href)}" style="display:inline-block;margin:6px 8px 6px 0;padding:11px 20px;background:${color};color:#120e05;text-decoration:none;font-weight:700;border-radius:8px;font-size:14px">${esc(label)}</a>`;
 const row = (k, v) => v ? `<tr><td style="padding:4px 14px 4px 0;color:#a69f92;font-size:13px;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:4px 0;color:#f1ede4">${esc(v)}</td></tr>` : '';
@@ -111,6 +111,6 @@ function interestReceipt({ doc, ticketId }) {
 function broadcast({ ev, subject, message, name }) {
   return { subject, html: shell(subject, `<p style="margin:0 0 6px">Hi ${esc(name)},</p><p style="margin:0">${nl(message)}</p>${eventBox(ev)}`) };
 }
-function testEmail() { return { subject: 'Kilque test email', html: shell('Brevo is working', '<p style="margin:0">If you can read this, your Brevo email settings are correct.</p>') }; }
+function testEmail() { return { subject: 'Klique test email', html: shell('Brevo is working', '<p style="margin:0">If you can read this, your Brevo email settings are correct.</p>') }; }
 
 module.exports = { send, status, configured, adminRecipients, zonedToUtc, fmtDate, fmtTime, esc, tpl: { rsvpConfirmation, waitlistPromoted, adminNewRsvp, adminCancelled, adminInterest, interestReceipt, broadcast, testEmail } };
