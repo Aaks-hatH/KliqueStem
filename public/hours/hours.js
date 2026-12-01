@@ -1,5 +1,5 @@
 'use strict';
-/* CodePatch STEM volunteer mountain. Data comes from /api/hours/leaderboard and is re-fetched every 45s
+/* Klique STEM volunteer mountain. Data comes from /api/hours/leaderboard and is re-fetched every 45s
    (and when the tab regains focus). When a rankings change is detected, the whole climb is rebuilt in place. */
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=t=>t*t*(3-2*t);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,7 @@ let W0,H0,IW,IH,K0,SPAN=0,target=0,cur=0,vel=0,last=0,raf=0,mx=0,my=0,tmx=0,tmy=
 /* ---------- content builders ---------- */
 const tied=o=>data.filter(x=>x.t===o.t).length>1;
 const card=o=>`<a class="card r${o.rank<4?o.rank:0}" href="#m=${o.id}" data-id="${o.id}"><div class="rk"><span>#${o.rank}</span>${[,'GOLD','SILVER','BRONZE'][o.rank]||''}${tied(o)?' TIED':''}</div><h3>${esc(o.name)}</h3><p class="hr">${fmt(o.t)}</p><div class="el"><i style="width:${Math.round(o.e*100)}%"></i></div><small>${esc(o.department.toUpperCase())}<span>ELEVATION ${Math.round(o.e*100)}%</span></small></a>`;
-const heroHtml=`<p class="kick">SB CHAPTER | CODEPATCH STEM</p><h1>EVERY HOUR<br><span class="gd">TAKES YOU HIGHER.</span></h1><p class="lede">Recognizing the dedication, commitment, and contributions of our South Brunswick High School volunteers.</p><p class="cue">SCROLL TO BEGIN YOUR ASCENT <b>↓</b></p>`;
+const heroHtml=`<p class="kick">SB CHAPTER | KLIQUE STEM</p><h1>EVERY HOUR<br><span class="gd">TAKES YOU HIGHER.</span></h1><p class="lede">Recognizing the dedication, commitment, and contributions of our South Brunswick High School volunteers.</p><p class="cue">SCROLL TO BEGIN YOUR ASCENT <b>↓</b></p>`;
 const statsHtml=()=>`<p class="kick">MIDWAY CAMP</p><h2>The climb so far</h2><div class="stats">${tdefs.map(d=>`<div class="tile"><b>0</b><span>${d[0]}</span></div>`).join('')}</div>`;
 function summitHtml(){
   if(!max)return`<p class="kick" style="--k:0">BASE CAMP</p><h2 class="gd" style="--k:.5">THE MOUNTAIN AWAITS</h2><p class="sub" style="--k:1.2">No hours have been approved yet. The first volunteer to log time sets the route.</p>`;
