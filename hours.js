@@ -1,5 +1,5 @@
 'use strict';
-/* CodePatch STEM volunteering hours: public leaderboard API, admin API, attendance, CSV reports.
+/* Kilque STEM volunteering hours: public leaderboard API, admin API, attendance, CSV reports.
    Mounted by server.js. Every number on the leaderboard is computed from approved hour entries,
    so changing an entry (or approving attendance) changes the rankings on the next request. */
 const crypto = require('crypto');
@@ -144,7 +144,7 @@ module.exports = function makeHours({ db, express, wrap, httpError, oid }) {
   pub.get('/leaderboard', wrap(async (req, res) => res.json(await summary())));
   pub.get('/leaderboard.csv', wrap(async (req, res) => {
     const s = await summary();
-    sendCsv(res, `codepatch-leaderboard-${today()}.csv`, toCsv([['Rank', (r) => r.rank], ['Name', (r) => r.name], ['Department', (r) => r.department], ['Hours', (r) => hrs(r.minutes)], ['Minutes', (r) => r.minutes]], s.members));
+    sendCsv(res, `kilque-leaderboard-${today()}.csv`, toCsv([['Rank', (r) => r.rank], ['Name', (r) => r.name], ['Department', (r) => r.department], ['Hours', (r) => hrs(r.minutes)], ['Minutes', (r) => r.minutes]], s.members));
   }));
   async function publicProfile(id) {
     const s = await summary(), me = s.members.find((m) => m.id === id);
@@ -279,7 +279,7 @@ module.exports = function makeHours({ db, express, wrap, httpError, oid }) {
   /* Reports (CSV). Plain GET links work because the login cookie is sent on same-site requests. */
   adm.get('/report', wrap(async (req, res) => {
     const { type = 'members', from, to } = req.query, tag = [isDate(from) ? from : '', isDate(to) ? to : ''].filter(Boolean).join('_to_') || today();
-    const name = (t) => `codepatch-${t}-${tag}.csv`;
+    const name = (t) => `kilque-${t}-${tag}.csv`;
     if (type === 'entries') {
       const rows = await queryEntries({ from, to, status: req.query.status, memberId: req.query.memberId });
       return sendCsv(res, name('hours-ledger'), toCsv([['Date', (r) => r.date], ['Member', (r) => r.memberName], ['Department', (r) => r.department], ['Activity', (r) => r.title], ['Category', (r) => r.category], ['Hours', (r) => hrs(r.minutes)], ['Minutes', (r) => r.minutes], ['Status', (r) => r.status], ['Source', (r) => r.source], ['Notes', (r) => r.notes]], rows));
