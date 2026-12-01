@@ -25,10 +25,11 @@ const DEPTS = ['Coding', 'Mathematics', 'Marketing', 'Science'];
 const str = (max) => (v) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const list = (allowed) => (v) => (Array.isArray(v) ? [...new Set(v.map((x) => (typeof x === 'string' ? x.trim().slice(0, 60) : '')).filter((x) => x && (!allowed || allowed.includes(x))))].slice(0, 10) : []);
 const bool = (v) => v === true;
+const link = (v) => { const t = typeof v === 'string' ? v.trim().slice(0, 300) : ''; return /^https?:\/\/[^\s]+$/i.test(t) ? t : ''; };
 const num = (min, max, def) => (v) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
 const dt = (v) => (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v.trim()) ? v.trim() : '');
 const SCHEMAS = {
-  events: { fields: { category: str(60), status: str(60), title: str(120), description: str(600), date: str(80), time: str(80), location: str(120), note: str(300), startsAt: dt, durationMins: num(15, 1440, 60), rsvpEnabled: bool, capacity: num(0, 10000, 0), published: bool }, required: ['title'] },
+  events: { fields: { category: str(60), status: str(60), title: str(120), description: str(600), date: str(80), time: str(80), location: str(120), note: str(300), startsAt: dt, durationMins: num(15, 1440, 60), rsvpEnabled: bool, rsvpUrl: link, capacity: num(0, 10000, 0), published: bool }, required: ['title'] },
   team: { fields: { name: str(80), roles: list(), departments: list(DEPTS), isPresident: bool }, required: ['name'] },
   faq: { fields: { q: str(200), a: str(1200) }, required: ['q', 'a'] },
 };
