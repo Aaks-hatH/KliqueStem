@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KILQUE STEM — NORSE VIKING EDITION (PHASE 1 BUNDLED FRONTEND)
+ * KLIQUE STEM — NORSE VIKING EDITION (PHASE 1 BUNDLED FRONTEND)
  * South Brunswick High School Chapter | React 18
  * Based on Original Site Data | Designed & Developed by Aakshat Hariharan
  * ============================================================================
  */
 
-(async function bootstrapKilqueSTEM() {
+(async function bootstrapKliqueSTEM() {
   'use strict';
 
   const [ReactMod, ReactDOMClientMod] = await Promise.all([
@@ -26,7 +26,7 @@
   }
 
   /* ==========================================================================
-     1. EXACT DATA FROM ORIGINAL KILQUE STEM SITE
+     1. EXACT DATA FROM ORIGINAL KLIQUE STEM SITE
      ========================================================================== */
 
   const SOCIAL_LINKS = {
@@ -297,12 +297,12 @@
 
   const FAQ_ITEMS = [
     {
-      q: 'What is Kilque STEM?',
+      q: 'What is Klique STEM?',
       a: 'An organization that promotes accessible STEM education through computer science, mathematics, engineering, technology, student collaboration, workshops, and educational initiatives.',
     },
     {
       q: 'What is a chapter?',
-      a: 'A school-based group of Kilque STEM members. South Brunswick High School is our featured chapter.',
+      a: 'A school-based group of Klique STEM members. South Brunswick High School is our featured chapter.',
     },
     {
       q: 'Do you run workshops?',
@@ -337,7 +337,7 @@
     return contentPromise;
   }
 
-  const KilqueService = {
+  const KliqueService = {
     async getTeamRoster() {
       const c = await loadContent();
       return c && Array.isArray(c.team) ? c.team : TEAM_ROSTER;
@@ -1035,7 +1035,7 @@
           stroke: 'url(#cpVikingGold)',
           strokeWidth: 2.2,
         }),
-        h('text', { x: 220, y: 161, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'Cinzel', fontWeight: 900 }, 'KILQUE'),
+        h('text', { x: 220, y: 161, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'Cinzel', fontWeight: 900 }, 'KLIQUE'),
         h('text', { x: 220, y: 178, textAnchor: 'middle', fill: '#8fb8ff', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'SBHS • STEM'),
         // Interactive Cardinal Nodes
         nodes.map((node, idx) => {
@@ -1741,7 +1741,7 @@
             h(
               'span',
               null,
-              h('span', { className: 'cp-brand__title' }, 'Kilque STEM'),
+              h('span', { className: 'cp-brand__title' }, 'Klique STEM'),
               h('span', { className: 'cp-brand__sub' }, 'South Brunswick')
             )
           ),
@@ -1838,7 +1838,7 @@
             h(
               'p',
               { className: 'cp-lead' },
-              'Kilque STEM empowers high school students to explore technical disciplines hands-on, build real projects together, and expand educational opportunities across our school community.'
+              'Klique STEM empowers high school students to explore technical disciplines hands-on, build real projects together, and expand educational opportunities across our school community.'
             ),
             h(
               'div',
@@ -2110,7 +2110,7 @@
       setErrors(errs);
       if (Object.keys(errs).length) {  setTimeout(() => ref.current.querySelector('[data-bad="1"]')?.focus(), 0); return; }
       setBusy(true); setFormError('');
-      try { const r = await KilqueService.rsvp(ev.id, form); setResult(r); onDone && onDone(); }
+      try { const r = await KliqueService.rsvp(ev.id, form); setResult(r); onDone && onDone(); }
       catch (err) { setFormError(err && err.message ? err.message : 'Could not send your RSVP. Please try again.'); }
       finally { setBusy(false); }
     };
@@ -2270,7 +2270,7 @@
     const mounted = useRef(false);
     const restored = useRef(false);
 
-    useEffect(() => { let on = true; KilqueService.getApplicationConfig().then((c) => on && setCfg(c || null)); return () => { on = false; }; }, []);
+    useEffect(() => { let on = true; KliqueService.getApplicationConfig().then((c) => on && setCfg(c || null)); return () => { on = false; }; }, []);
 
     /* Restore an unfinished application after an accidental refresh (this tab only). */
     useEffect(() => {
@@ -2336,7 +2336,7 @@
       setBusy(true); setFormError('');
       try {
         const payload = { path, departments: path === 'join' ? picked : [], answers: { general: answers.general, departments: Object.fromEntries(picked.map((d) => [d, answers.departments[d] || {}])) }, website: hp };
-        const res = await KilqueService.submitApplication(payload);
+        const res = await KliqueService.submitApplication(payload);
         try { sessionStorage.removeItem('cp-apply'); } catch (_) {}
         setReceipt({ ...res, path, picked: path === 'join' ? picked : [], name: (answers.general.name || '').trim() });
       } catch (err) {
@@ -2509,7 +2509,7 @@
             'div',
             { className: 'nx-foot__brand' },
             h(VikingShieldLogo),
-            h('div', null, h('div', { className: 'nx-foot__name' }, 'Kilque STEM'), h('div', { className: 'nx-foot__sub' }, 'South Brunswick High School Vikings Chapter'))
+            h('div', null, h('div', { className: 'nx-foot__name' }, 'Klique STEM'), h('div', { className: 'nx-foot__sub' }, 'South Brunswick High School Vikings Chapter'))
           ),
           h(
             'nav',
@@ -2528,7 +2528,7 @@
         h(
           'div',
           { className: 'nx-foot__bottom' },
-          h('span', null, '\u00a9 ' + new Date().getFullYear() + ' Kilque STEM. South Brunswick, New Jersey.'),
+          h('span', null, '\u00a9 ' + new Date().getFullYear() + ' Klique STEM. South Brunswick, New Jersey.'),
           h('a', { href: '#home' }, 'Back to top')
         )
       )
@@ -2539,7 +2539,7 @@
      7. ROOT APPLICATION & DOM MOUNT
      ========================================================================== */
 
-  function KilqueApp() {
+  function KliqueApp() {
     const reducedMotion = usePrefersReducedMotion();
     const scrollProgress = useScrollProgress();
     const [activeSection, setActiveSection] = useState('home');
@@ -2555,10 +2555,10 @@
 
       let cancelled = false;
       Promise.all([
-        KilqueService.getTeamRoster(),
-        KilqueService.getStemDisciplines(),
-        KilqueService.getChapterStats(),
-        KilqueService.getEvents(),
+        KliqueService.getTeamRoster(),
+        KliqueService.getStemDisciplines(),
+        KliqueService.getChapterStats(),
+        KliqueService.getEvents(),
       ]).then(([teamData, stemData, statsData, eventsData]) => {
         if (cancelled) return;
         setRoster(teamData);
@@ -2615,7 +2615,7 @@
       document.body.appendChild(container);
     }
     const root = createRoot(container);
-    root.render(h(KilqueApp));
+    root.render(h(KliqueApp));
   }
 
   if (document.readyState === 'loading') {
