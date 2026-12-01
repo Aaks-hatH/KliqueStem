@@ -3,9 +3,7 @@ module.exports = {
   "team": [
     {
       "name": "Srijeet Ghosh",
-      "roles": [
-        "Chapter President"
-      ],
+      "roles": [],
       "departments": [],
       "isPresident": true
     },
@@ -150,7 +148,7 @@ module.exports = {
   "faq": [
     {
       "q": "What is Klique STEM?",
-      "a": "An organization that promotes accessible STEM education through computer science, mathematics, engineering, technology, student collaboration, workshops, and educational initiatives."
+      "a": "An organization that promotes accessible STEM education through computer science, mathematics, science, student collaboration, workshops, and educational initiatives."
     },
     {
       "q": "What is a chapter?",
