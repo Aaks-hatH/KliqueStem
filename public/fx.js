@@ -188,18 +188,18 @@
     var cv = el('canvas'); cv.id = 'sp-canvas'; cv.setAttribute('aria-hidden', 'true'); body.insertBefore(cv, body.firstChild);
     var vg = el('div'); vg.id = 'sp-vignette'; body.insertBefore(vg, cv.nextSibling);
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1;
-    function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+    function size() { dpr = 1; W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
     size(); addEventListener('resize', size);
 
     var L = 4200, stars = [], boxes = [], i;
-    for (i = 0; i < (fine ? 420 : 200); i++) stars.push({ x: rand(-2200, 2200), y: rand(-1200, 1200), z: rand(0, L), h: Math.random() });
+    for (i = 0; i < (fine ? 200 : 90); i++) stars.push({ x: rand(-2200, 2200), y: rand(-1200, 1200), z: rand(0, L), h: Math.random() });
     for (i = 0; i < 16; i++) boxes.push({ x: (i % 2 ? 1 : -1) * rand(420, 1000), y: rand(-240, 160), z: (i / 16) * L + rand(0, 120), w: rand(140, 300), h: rand(200, 560), t: rand(0, 6.28), s: rand(0.1, 0.35), hue: (i % 3 === 0 ? 46 : 214 + (i % 5) * 4) });
 
     var camZ = 0, camX = 0, camY = 0, yaw = 0, vel = 0, sScroll = 0, prevZ = 0;
     var hud = el('div'); hud.id = 'sp-hud'; body.appendChild(hud);
     var rail = el('div'); rail.id = 'sp-rail'; body.appendChild(rail);
     var railLinks = [], sections = [], secTimer = 0, hudTick = 0;
-    var NAMES = { home: 'Home', about: 'About', stem: 'STEM', chapter: 'Chapter', team: 'Team', events: 'Events', contact: 'Apply' };
+    var NAMES = { home: 'Home', about: 'About', stem: 'STEM', chapter: 'Chapter', team: 'Leadership', events: 'Events', contact: 'Apply' };
 
     function refresh() {
       sections = [].slice.call(d.querySelectorAll('main > section')).map(function (s) { return { s: s, c: s.querySelector(':scope > .cp-container') }; });
@@ -212,12 +212,14 @@
       }
     }
 
+    var lastDraw = 0;
     function frame(now) {
       raf(frame);
-      if (d.hidden) return;
+      if (d.hidden || now - lastDraw < 32) return; /* ~30fps cap: smoother and far lighter */
+      lastDraw = now;
       var vh = innerHeight, y = scrollY;
       sScroll += (y - sScroll) * 0.085;               /* inertia */
-      var targetZ = sScroll * 1.7 + now * 0.028;
+      var targetZ = sScroll * 1.7 + now * 0.012;
       vel = targetZ - prevZ; prevZ = targetZ; camZ = targetZ;
       var cx = W / 2, cy = H * 0.46, f = H * 0.95;
       camX += ((Math.sin(camZ * 0.0011) * 170 + pointer.nx * 120) - camX) * 0.05;
@@ -290,7 +292,7 @@
       }
 
       /* ---- DOM: sections fly through depth ---- */
-      if (!reduce && innerWidth > 700) {
+      if (false) { /* section fly-through disabled: it caused flicker and layout thrash */
         if (now - secTimer > 800) { secTimer = now; refresh(); }
         for (i = 0; i < sections.length; i++) {
           var o = sections[i]; if (!o.c || o.s.id === 'home') continue;
@@ -306,14 +308,14 @@
       }
       /* hero drifts back as you leave it */
       var heroC = d.querySelector('.cp-hero__content');
-      if (heroC && !reduce) {
+      if (false && heroC) {
         var hp = clamp(y / vh, 0, 1.2);
         heroC.style.transform = 'translate3d(' + (pointer.nx * -14).toFixed(1) + 'px,' + (pointer.ny * -10 - hp * 40).toFixed(1) + 'px,' + (-hp * 260).toFixed(0) + 'px) scale(' + (1 - hp * 0.08).toFixed(3) + ')';
         heroC.style.opacity = clamp(1 - hp * 1.1, 0, 1).toFixed(3);
       }
 
       /* HUD + rail */
-      if (++hudTick % 4 === 0) {
+      if (++hudTick % 10 === 0) {
         hud.innerHTML = 'X <b>' + (camX / 100).toFixed(2) + '</b>  Y <b>' + (camY / 100).toFixed(2) + '</b>  Z <b>' + String(Math.round(camZ % 100000)).padStart(5, '0') + '</b>';
         for (i = 0; i < sections.length; i++) {
           var rr = sections[i].s.getBoundingClientRect();
@@ -324,7 +326,7 @@
     raf(frame);
 
     /* 3D tilt on glass cards */
-    if (fine && !reduce) {
+    if (false) { /* card tilt disabled */
       var cur = null;
       function reset(n) { if (n) { n.style.transform = ''; n.classList.remove('is-tilting'); } }
       d.addEventListener('pointermove', function (e) {
@@ -401,7 +403,7 @@
   /* ---------- boot ---------- */
   function boot() {
     body = d.body;
-    try { runLiquid(); } catch (e) { if (window.console) console.error('[liquid]', e); }
+    try { /* liquid cursor disabled: SVG goo filter was the main lag source */ } catch (e) { if (window.console) console.error('[liquid]', e); }
     try { runSpatial(); } catch (e) { if (window.console) console.error('[spatial]', e); }
     try { runIntro(); } catch (e) {
       var i = d.getElementById('ag-intro'); if (i) i.remove();
