@@ -1,4 +1,4 @@
-/* Kilque STEM — FX layer (no dependencies). Replaces norse-fx.js.
+/* Klique STEM — FX layer (no dependencies). Replaces norse-fx.js.
    1. Agentic build intro: a team of named cursors drags components onto a canvas and builds the page
    2. Spatial 3D canvas: scroll walks you through a perspective world, sections fly in depth
    3. Liquid cursor: gooey metaball cursor with hover morphing + magnetic buttons */
@@ -63,7 +63,7 @@
       { k: 'c1', box: [6, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#3d7bff', '#8fb8ff', 'Code') },
       { k: 'c2', box: [36, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#ffd21a', '#ffe27a', 'Math') },
       { k: 'c3', box: [66, 66, 28, 23], chip: '<Card />', size: 'Fill × 150', html: card('#ffc72c', '#ffb800', 'Science') },
-      { k: 'foot', box: [2, 92.5, 96, 5], chip: '<Footer />', size: 'Fill × 24', html: '<div class="ag-foot"><span>Kilque STEM</span><span>South Brunswick, NJ</span></div>' }
+      { k: 'foot', box: [2, 92.5, 96, 5], chip: '<Footer />', size: 'Fill × 24', html: '<div class="ag-foot"><span>Klique STEM</span><span>South Brunswick, NJ</span></div>' }
     ];
     function card(a, b, t) { return '<div class="ag-card"><div class="ag-ico" style="background:linear-gradient(135deg,' + a + ',' + b + ')"></div><h6>' + t + '</h6><span class="ag-l"></span><span class="ag-l" style="width:55%"></span></div>'; }
     var AGENTS = [
@@ -76,7 +76,7 @@
     /* stage */
     var stage = el('div', 'ag-stage');
     var frame = el('div', 'ag-frame');
-    var bar = el('div', 'ag-bar', '<i></i><i></i><i></i><span class="ag-url">kilque.stem / build</span><span class="ag-agents"></span>');
+    var bar = el('div', 'ag-bar', '<i></i><i></i><i></i><span class="ag-url">klique.stem / build</span><span class="ag-agents"></span>');
     var agWrap = bar.querySelector('.ag-agents');
     AGENTS.forEach(function (a) { var s = el('span', '', a.name[0]); s.style.background = a.color; agWrap.appendChild(s); });
     var fb = el('div', 'ag-body');
