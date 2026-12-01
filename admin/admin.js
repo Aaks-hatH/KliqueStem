@@ -81,7 +81,7 @@ const CFG = {
       ['rsvpEnabled', 'Accept RSVPs for this event', 'bool'], ['capacity', 'Capacity (people, 0 = unlimited)', 'number', false, 'When full, new sign-ups join a waitlist and are promoted automatically if someone cancels.'],
       ['published', 'Show on the public site', 'bool', false, 'Untick to keep it as a draft.'],
     ], defaults: { published: true, durationMins: 60, capacity: 0 } },
-  team: { label: 'Team', hint: 'Members shown in Our Team. The order here is the order on the site.', noun: 'member',
+  team: { label: 'Team', hint: 'Members shown in Our Leadership. The order here is the order on the site.', noun: 'member',
     fields: [['name', 'Full name', 'text', true], ['roles', 'Roles (separate with commas)', 'list'], ['departments', 'Departments', 'depts'], ['isPresident', 'Chapter president', 'bool']], defaults: {} },
   faq: { label: 'FAQ', hint: 'Questions and answers shown above the interest form.', noun: 'question',
     fields: [['q', 'Question', 'text', true], ['a', 'Answer', 'area', true]], defaults: {} },
@@ -197,7 +197,7 @@ async function renderRsvps() {
         el('button', { class: 'btn btn--ghost btn--sm btn--danger', type: 'button', onclick: () => confirm('Delete this RSVP permanently?') && act(() => api('/rsvps/' + r.id, { method: 'DELETE' }), 'Deleted') }, 'Delete'))))));
   };
   const sel = (key, opts, label) => { const s = el('select', { 'aria-label': label, onchange: (e) => { filters[key] = e.target.value; draw(); } }, opts.map(([v, t]) => el('option', { value: v }, t))); s.value = filters[key]; return s; };
-  const exportBtn = el('button', { class: 'btn btn--ghost', type: 'button', onclick: () => csv('codepatch-rsvps.csv', ['createdAt', 'eventTitle', 'name', 'email', 'status', 'guests', 'checkedIn', 'note'], filtered()) }, 'Export CSV');
+  const exportBtn = el('button', { class: 'btn btn--ghost', type: 'button', onclick: () => csv('klique-rsvps.csv', ['createdAt', 'eventTitle', 'name', 'email', 'status', 'guests', 'checkedIn', 'note'], filtered()) }, 'Export CSV');
   const emailBtn = el('button', { class: 'btn btn--ghost', type: 'button', onclick: () => { const ev = events.find((e) => e.id === filters.event); ev ? emailDialog(ev) : toast('Pick an event first, then email its attendees.'); } }, 'Email attendees');
   draw();
   return [head('RSVPs', 'Everyone who signed up for an event. Cancelling a spot automatically promotes the next person on the waitlist.', searchBox('Search name or email', draw), emailBtn, exportBtn),
@@ -224,7 +224,7 @@ async function renderMessages() {
       return el('li', { class: 'item item--col' },
         el('div', { class: 'row' }, el('div', { class: 'main' }, el('div', { class: 'tags' }, badge(st === 'new' ? 'New' : st === 'contacted' ? 'Contacted' : 'Archived', st === 'new' ? 'warn' : st === 'contacted' ? 'ok' : 'mute'), badge(r.track), ...(r.departments && r.departments.length ? r.departments : [r.department]).filter(Boolean).map((d) => badge(d)), r.grade ? badge(r.grade + ' grade') : null),
           el('b', {}, r.name), el('small', {}, el('a', { href: 'mailto:' + r.email }, r.email), ` | ${new Date(r.createdAt).toLocaleString()} | ${r.ticketId}`), r.answers && r.answers.length ? appDetails(r.answers) : r.message ? el('p', { class: 'msg' }, r.message) : null),
-          el('div', { class: 'btns' }, el('a', { class: 'btn btn--sm', href: `mailto:${r.email}?subject=${encodeURIComponent('Re: your CodePatch interest (' + r.ticketId + ')')}`, onclick: () => st === 'new' && set({ status: 'contacted' }, 'Marked as contacted') }, 'Reply'),
+          el('div', { class: 'btns' }, el('a', { class: 'btn btn--sm', href: `mailto:${r.email}?subject=${encodeURIComponent('Re: your Klique interest (' + r.ticketId + ')')}`, onclick: () => st === 'new' && set({ status: 'contacted' }, 'Marked as contacted') }, 'Reply'),
             st !== 'contacted' ? el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => set({ status: 'contacted' }, 'Marked as contacted') }, 'Mark contacted') : null,
             st !== 'archived' ? el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => set({ status: 'archived' }, 'Archived') }, 'Archive') : el('button', { class: 'btn btn--ghost btn--sm', type: 'button', onclick: () => set({ status: 'new' }, 'Moved to new') }, 'Unarchive'),
             el('button', { class: 'btn btn--ghost btn--sm btn--danger', type: 'button', onclick: async () => { if (!confirm('Delete this application permanently?')) return; try { await api('/submissions/' + r.id, { method: 'DELETE' }); toast('Deleted'); render(); } catch (e) { fail(e); } } }, 'Delete'))),
@@ -234,7 +234,7 @@ async function renderMessages() {
   const s = el('select', { 'aria-label': 'Filter by status', onchange: (e) => { filters.sub = e.target.value; draw(); } }, [['', 'All'], ['new', 'New'], ['contacted', 'Contacted'], ['archived', 'Archived']].map(([v, t]) => el('option', { value: v }, t))); s.value = filters.sub;
   const dsel = el('select', { 'aria-label': 'Filter by department', onchange: (e) => { filters.dept = e.target.value; draw(); } }, [['', 'All departments'], ['Coding', 'Coding'], ['Mathematics', 'Mathematics'], ['Marketing', 'Marketing'], ['Science', 'Science']].map(([v, t]) => el('option', { value: v }, t))); dsel.value = filters.dept;
   draw();
-  return [head('Applications', 'Chapter applications and interest forms, newest first. Open "Full application" to read every answer.', searchBox('Search applications', draw), el('button', { class: 'btn btn--ghost', type: 'button', onclick: () => csv('codepatch-applications.csv', ['createdAt', 'ticketId', 'status', 'name', 'email', 'track', 'grade', 'departments', 'application', 'notes'], shownRows().map((r) => ({ ...r, departments: (r.departments || [r.department]).filter(Boolean).join(' + '), application: flat(r) || r.message }))) }, 'Export CSV')), el('div', { class: 'filters' }, s, dsel), out];
+  return [head('Applications', 'Chapter applications and interest forms, newest first. Open "Full application" to read every answer.', searchBox('Search applications', draw), el('button', { class: 'btn btn--ghost', type: 'button', onclick: () => csv('klique-applications.csv', ['createdAt', 'ticketId', 'status', 'name', 'email', 'track', 'grade', 'departments', 'application', 'notes'], shownRows().map((r) => ({ ...r, departments: (r.departments || [r.department]).filter(Boolean).join(' + '), application: flat(r) || r.message }))) }, 'Export CSV')), el('div', { class: 'filters' }, s, dsel), out];
 }
 
 /* ---------- Settings ---------- */
@@ -247,7 +247,7 @@ async function renderSettings() {
       el('p', { class: 'hint' }, 'These come from your server environment variables, so change them in your host (for example Render) and restart. The sender address must be verified in Brevo.'),
       el('button', { class: 'btn', type: 'button', onclick: async (e) => { e.target.disabled = true; try { const r = await api('/test-email', { method: 'POST' }); toast('Test email sent to ' + r.to.join(', ')); } catch (err) { fail(err); } finally { e.target.disabled = false; } } }, 'Send test email')),
     el('section', { class: 'panel' }, el('h3', {}, 'Backup'), el('p', { class: 'hint' }, 'Download everything (events, team, FAQ, messages and RSVPs) as one JSON file. Keep it private, it contains names and emails.'),
-      el('button', { class: 'btn btn--ghost', type: 'button', onclick: async () => { try { const r = await fetch('/api/admin/backup'); if (!r.ok) throw new Error('Backup failed.'); download(`codepatch-backup-${new Date().toISOString().slice(0, 10)}.json`, await r.text(), 'application/json'); } catch (err) { fail(err); } } }, 'Download backup')),
+      el('button', { class: 'btn btn--ghost', type: 'button', onclick: async () => { try { const r = await fetch('/api/admin/backup'); if (!r.ok) throw new Error('Backup failed.'); download(`klique-backup-${new Date().toISOString().slice(0, 10)}.json`, await r.text(), 'application/json'); } catch (err) { fail(err); } } }, 'Download backup')),
   ];
 }
 
