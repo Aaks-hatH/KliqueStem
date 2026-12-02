@@ -1,12 +1,12 @@
 /**
  * ============================================================================
- * KLIQUE STEM — NORSE VIKING EDITION (PHASE 1 BUNDLED FRONTEND)
+ * SPROUT2STEM — BUNDLED FRONTEND
  * South Brunswick High School Chapter | React 18
  * Based on Original Site Data | Designed & Developed by Aakshat Hariharan
  * ============================================================================
  */
 
-(async function bootstrapKliqueSTEM() {
+(async function bootstrapSprout2STEM() {
   'use strict';
 
   const [ReactMod, ReactDOMClientMod] = await Promise.all([
@@ -26,12 +26,13 @@
   }
 
   /* ==========================================================================
-     1. EXACT DATA FROM ORIGINAL KLIQUE STEM SITE
+     1. EXACT DATA FROM ORIGINAL SITE
      ========================================================================== */
 
   const SOCIAL_LINKS = {
-    instagram: 'https://www.instagram.com/klique_stem/',
-    youtube: 'https://www.youtube.com/@SBCPS-Chapter',
+    instagram: 'https://www.instagram.com/sbsprout2stem/',
+    youtube: 'https://www.youtube.com/@Sprout2STEM',
+    tiktok: 'https://www.tiktok.com/@sbsprout2stem',
   };
 
   const NAV_ITEMS = [
@@ -47,7 +48,7 @@
   const STEM_DISCIPLINES = [
     {
       id: 'cs',
-      code: 'Kenaz, the torch',
+      code: 'Roots · Code',
       rune: 'ᚲ',
       name: 'Computer Science',
       short: 'Computer Science',
@@ -59,7 +60,7 @@
     },
     {
       id: 'math',
-      code: 'Mannaz, the thinker',
+      code: 'Stem · Logic',
       rune: 'ᛗ',
       name: 'Mathematics',
       short: 'Mathematics',
@@ -71,7 +72,7 @@
     },
     {
       id: 'sci',
-      code: 'Sowilo, the sun',
+      code: 'Bloom · Discovery',
       rune: 'ᛊ',
       name: 'Science',
       short: 'Science',
@@ -256,33 +257,33 @@
       date: 'TBD (To Be Determined)',
       time: 'TBD (To Be Determined)',
       location: 'TBD (To Be Determined)',
-      note: 'Check back soon or follow @sbcodepatch on Instagram for room updates.',
+      note: 'Check back soon or follow @sbsprout2stem on Instagram for room updates.',
     },
     {
       id: 'events-tbd',
       category: 'Events and Workshops',
-      status: 'CURRICULUM IN FORGE',
+      status: 'CURRICULUM GROWING',
       title: 'Upcoming Events and Workshops — TBD',
       description: 'Upcoming event and workshop details are to be determined.',
       date: 'TBD (To Be Determined)',
       time: 'TBD (To Be Determined)',
       location: 'TBD (To Be Determined)',
-      note: 'Follow Instagram (@sbcodepatch) for dynamic room reminders.',
+      note: 'Follow Instagram (@sbsprout2stem) for dynamic room reminders.',
     },
   ];
 
   const FAQ_ITEMS = [
     {
-      q: 'What is Klique STEM?',
+      q: 'What is Sprout2STEM?',
       a: 'An organization that promotes accessible STEM education through computer science, mathematics, science, student collaboration, workshops, and educational initiatives.',
     },
     {
       q: 'What is a chapter?',
-      a: 'A school-based group of Klique STEM members. South Brunswick High School is our featured chapter.',
+      a: 'A school-based group of Sprout2STEM members. South Brunswick High School is our featured chapter.',
     },
     {
       q: 'Do you run workshops?',
-      a: 'Workshops are part of our mission. Confirmed dates will appear in the events section, and Instagram carries announcements.',
+      a: 'Workshops are part of our mission. Confirmed dates will appear in the events section, and our Instagram, YouTube and TikTok carry announcements.',
     },
     {
       q: 'How do I take part?',
@@ -313,7 +314,7 @@
     return contentPromise;
   }
 
-  const KliqueService = {
+  const Sprout2Service = {
     async getTeamRoster() {
       const c = await loadContent();
       return c && Array.isArray(c.team) ? c.team : TEAM_ROSTER;
@@ -520,11 +521,11 @@
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
-    grad.addColorStop(0, 'rgba(229, 184, 63, 0.25)');
+    grad.addColorStop(0, 'rgba(200, 245, 66, 0.25)');
     grad.addColorStop(0.25, 'rgba(255, 216, 77, 0.9)');
     grad.addColorStop(0.5, 'rgba(255, 244, 210, 1)');
     grad.addColorStop(0.75, 'rgba(255, 216, 77, 0.9)');
-    grad.addColorStop(1, 'rgba(229, 184, 63, 0.25)');
+    grad.addColorStop(1, 'rgba(200, 245, 66, 0.25)');
 
     ctx.strokeStyle = grad;
     ctx.lineWidth = 2;
@@ -561,7 +562,7 @@
     const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
     gradient.addColorStop(0, 'rgba(255, 248, 220, 1)');
     gradient.addColorStop(0.22, 'rgba(255, 216, 77, 0.85)');
-    gradient.addColorStop(0.55, 'rgba(229, 184, 63, 0.25)');
+    gradient.addColorStop(0.55, 'rgba(200, 245, 66, 0.25)');
     gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, 128, 128);
@@ -891,15 +892,17 @@
 
   function VikingShieldLogo() {
     return h('div', { className: 'cp-brand__mark', 'aria-hidden': 'true' },
-      h('svg', { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none' },
-        h('path', { d: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16', stroke: '#fff', strokeWidth: '2.2', strokeLinecap: 'round', strokeLinejoin: 'round' })));
+      h('svg', { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none' },
+        h('path', { d: 'M12 21V12', stroke: '#052e16', strokeWidth: '2.2', strokeLinecap: 'round' }),
+        h('path', { d: 'M12 13.5C12 8.8 8.6 6.2 3.8 6.2c0 4.6 3 7.5 8.2 7.3z', fill: '#052e16' }),
+        h('path', { d: 'M12 11.5c0-4.2 2.9-6.9 8.2-6.9 0 4.6-3.2 7.2-8.2 6.9z', fill: '#052e16' })));
   }
 
   function AboutVegvisirSchematic() {
     const [activeNode, setActiveNode] = useState(0);
     const nodes = [
-      { x: 220, y: 42, label: 'CODING', detail: 'Algorithms & Software Forge' },
-      { x: 368, y: 165, label: 'ENG // LAB', detail: 'Iterative Design & Prototyping' },
+      { x: 220, y: 42, label: 'CODING', detail: 'Algorithms & Software' },
+      { x: 368, y: 165, label: 'BUILD // LAB', detail: 'Hands-On Projects & Prototyping' },
       { x: 220, y: 288, label: 'MATH', detail: 'Proofs & Quantitative Logic' },
       { x: 72, y: 165, label: 'SCIENCE', detail: 'Empirical Discovery & Inquiry' },
     ];
@@ -927,7 +930,7 @@
             color: 'var(--cp-gold)',
           },
         },
-        h('span', null, 'VEGVÍSIR // LIVE COMPASS'),
+        h('span', null, 'SPROUT // LIVE MAP'),
         h('span', { style: { color: 'var(--cp-yellow)' } }, nodes[activeNode].detail)
       ),
       h(
@@ -946,15 +949,15 @@
             'radialGradient',
             { id: 'cpCompassGlow', cx: '50%', cy: '50%', r: '50%' },
             h('stop', { offset: '0%', stopColor: 'rgba(255, 216, 77, 0.28)' }),
-            h('stop', { offset: '65%', stopColor: 'rgba(229, 184, 63, 0.06)' }),
+            h('stop', { offset: '65%', stopColor: 'rgba(200, 245, 66, 0.06)' }),
             h('stop', { offset: '100%', stopColor: 'rgba(0, 0, 0, 0)' })
           ),
           h(
             'linearGradient',
             { id: 'cpVikingGold', x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
             h('stop', { offset: '0%', stopColor: '#C89624' }),
-            h('stop', { offset: '50%', stopColor: '#8fb8ff' }),
-            h('stop', { offset: '100%', stopColor: '#3d7bff' })
+            h('stop', { offset: '50%', stopColor: '#8ff0b4' }),
+            h('stop', { offset: '100%', stopColor: '#2fd870' })
           )
         ),
         h('circle', { cx: 220, cy: 165, r: 150, fill: 'url(#cpCompassGlow)' }),
@@ -966,7 +969,7 @@
             cx: 220,
             cy: 165,
             r: 124,
-            stroke: 'rgba(61, 123, 255,0.34)',
+            stroke: 'rgba(47, 216, 112,0.34)',
             strokeWidth: 1.2,
             strokeDasharray: '8 6',
             fill: 'none',
@@ -975,21 +978,21 @@
             cx: 220,
             cy: 165,
             r: 92,
-            stroke: 'rgba(143, 184, 255,0.2)',
+            stroke: 'rgba(143, 240, 180,0.2)',
             strokeWidth: 1,
             strokeDasharray: '2 8',
             fill: 'none',
           })
         ),
         // Animated Energy Spokes
-        h('line', { x1: 220, y1: 42, x2: 220, y2: 288, stroke: 'rgba(61, 123, 255,0.25)', strokeWidth: 1.4 }),
-        h('line', { x1: 72, y1: 165, x2: 368, y2: 165, stroke: 'rgba(61, 123, 255,0.25)', strokeWidth: 1.4 }),
+        h('line', { x1: 220, y1: 42, x2: 220, y2: 288, stroke: 'rgba(47, 216, 112,0.25)', strokeWidth: 1.4 }),
+        h('line', { x1: 72, y1: 165, x2: 368, y2: 165, stroke: 'rgba(47, 216, 112,0.25)', strokeWidth: 1.4 }),
         h('line', {
           x1: 220,
           y1: 42,
           x2: 220,
           y2: 288,
-          stroke: '#8fb8ff',
+          stroke: '#8ff0b4',
           strokeWidth: 1.6,
           className: 'cp-svg-flow',
         }),
@@ -998,7 +1001,7 @@
           y1: 165,
           x2: 368,
           y2: 165,
-          stroke: '#8fb8ff',
+          stroke: '#8ff0b4',
           strokeWidth: 1.6,
           className: 'cp-svg-flow',
         }),
@@ -1011,8 +1014,8 @@
           stroke: 'url(#cpVikingGold)',
           strokeWidth: 2.2,
         }),
-        h('text', { x: 220, y: 161, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'Cinzel', fontWeight: 900 }, 'KLIQUE'),
-        h('text', { x: 220, y: 178, textAnchor: 'middle', fill: '#8fb8ff', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'SBHS • STEM'),
+        h('text', { x: 220, y: 161, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 8.6, fontFamily: 'Fraunces', fontWeight: 800 }, 'SPROUT2STEM'),
+        h('text', { x: 220, y: 178, textAnchor: 'middle', fill: '#8ff0b4', fontSize: 9, fontFamily: 'DM Mono' }, 'SBHS • STEM'),
         // Interactive Cardinal Nodes
         nodes.map((node, idx) => {
           const isHot = idx === activeNode;
@@ -1030,8 +1033,8 @@
               width: 108,
               height: 32,
               rx: 8,
-              fill: isHot ? 'rgba(229, 184, 63, 0.24)' : '#0E0C09',
-              stroke: isHot ? '#8fb8ff' : 'rgba(61, 123, 255,0.55)',
+              fill: isHot ? 'rgba(200, 245, 66, 0.24)' : '#0E0C09',
+              stroke: isHot ? '#8ff0b4' : 'rgba(47, 216, 112,0.55)',
               strokeWidth: isHot ? 1.8 : 1.2,
             }),
             h(
@@ -1040,9 +1043,9 @@
                 x: node.x,
                 y: node.y + 4,
                 textAnchor: 'middle',
-                fill: isHot ? '#FFFFFF' : '#8fb8ff',
+                fill: isHot ? '#FFFFFF' : '#8ff0b4',
                 fontSize: 10,
-                fontFamily: 'JetBrains Mono',
+                fontFamily: 'DM Mono',
                 fontWeight: 700,
               },
               node.label
@@ -1064,7 +1067,7 @@
           },
         },
         h('span', null, 'Learn → Build → Collaborate'),
-        h('span', { style: { color: 'var(--cp-yellow)', fontFamily: 'var(--cp-font-mono)' } }, 'ᚢ ᚦ ᚨ ᚱ ᚲ')
+        h('span', { style: { color: 'var(--cp-yellow)', fontFamily: 'var(--cp-font-mono)' } }, '✿ ❀ ✿ ❀ ✿')
       )
     );
   }
@@ -1087,20 +1090,20 @@
               h('stop', { offset: '100%', stopColor: '#0A0907' })
             )
           ),
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: 'url(#csTermBg)', stroke: 'rgba(61, 123, 255,0.45)', strokeWidth: 1.4 }),
-          h('line', { x1: 16, y1: 48, x2: 344, y2: 48, stroke: 'rgba(61, 123, 255,0.2)' }),
-          h('circle', { cx: 34, cy: 32, r: 4.5, fill: '#3d7bff' }),
-          h('circle', { cx: 49, cy: 32, r: 4.5, fill: 'rgba(61, 123, 255,0.45)' }),
-          h('circle', { cx: 64, cy: 32, r: 4.5, fill: 'rgba(61, 123, 255,0.22)' }),
-          h('text', { x: 326, y: 36, textAnchor: 'end', fill: '#3d7bff', fontSize: 10, fontFamily: 'JetBrains Mono' }, 'RUNE_01 // ALGO.JS'),
-          h('text', { x: 34, y: 78, fill: '#8fb8ff', fontSize: 12, fontFamily: 'JetBrains Mono' }, 'async function forgeSolution(input) {'),
-          h('text', { x: 50, y: 103, fill: '#F5F2EB', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'const ast = parseSteps(input);'),
-          h('text', { x: 50, y: 127, fill: '#A8A194', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'const optimized = reduceGraph(ast);'),
-          h('text', { x: 50, y: 151, fill: '#8fb8ff', fontSize: 11.5, fontFamily: 'JetBrains Mono' }, 'return deployToChapter(optimized);'),
-          h('text', { x: 34, y: 175, fill: '#8fb8ff', fontSize: 12, fontFamily: 'JetBrains Mono' }, '}'),
-          h('rect', { x: 34, y: 192, width: 292, height: 26, rx: 6, fill: 'rgba(61, 123, 255,0.12)', stroke: 'rgba(143, 184, 255,0.35)' }),
-          h('circle', { cx: 50, cy: 205, r: 4, fill: '#8fb8ff', className: 'cp-svg-pulse' }),
-          h('text', { x: 62, y: 209, fill: '#8fb8ff', fontSize: 10, fontFamily: 'JetBrains Mono', fontWeight: 700 }, 'BUILD PASSED • O(N LOG N) VERIFIED')
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: 'url(#csTermBg)', stroke: 'rgba(47, 216, 112,0.45)', strokeWidth: 1.4 }),
+          h('line', { x1: 16, y1: 48, x2: 344, y2: 48, stroke: 'rgba(47, 216, 112,0.2)' }),
+          h('circle', { cx: 34, cy: 32, r: 4.5, fill: '#2fd870' }),
+          h('circle', { cx: 49, cy: 32, r: 4.5, fill: 'rgba(47, 216, 112,0.45)' }),
+          h('circle', { cx: 64, cy: 32, r: 4.5, fill: 'rgba(47, 216, 112,0.22)' }),
+          h('text', { x: 326, y: 36, textAnchor: 'end', fill: '#2fd870', fontSize: 10, fontFamily: 'DM Mono' }, 'SPROUT_01 // ALGO.JS'),
+          h('text', { x: 34, y: 78, fill: '#8ff0b4', fontSize: 12, fontFamily: 'DM Mono' }, 'async function growSolution(input) {'),
+          h('text', { x: 50, y: 103, fill: '#F5F2EB', fontSize: 11.5, fontFamily: 'DM Mono' }, 'const ast = parseSteps(input);'),
+          h('text', { x: 50, y: 127, fill: '#A8A194', fontSize: 11.5, fontFamily: 'DM Mono' }, 'const optimized = reduceGraph(ast);'),
+          h('text', { x: 50, y: 151, fill: '#8ff0b4', fontSize: 11.5, fontFamily: 'DM Mono' }, 'return deployToChapter(optimized);'),
+          h('text', { x: 34, y: 175, fill: '#8ff0b4', fontSize: 12, fontFamily: 'DM Mono' }, '}'),
+          h('rect', { x: 34, y: 192, width: 292, height: 26, rx: 6, fill: 'rgba(47, 216, 112,0.12)', stroke: 'rgba(143, 240, 180,0.35)' }),
+          h('circle', { cx: 50, cy: 205, r: 4, fill: '#8ff0b4', className: 'cp-svg-pulse' }),
+          h('text', { x: 62, y: 209, fill: '#8ff0b4', fontSize: 10, fontFamily: 'DM Mono', fontWeight: 700 }, 'BUILD PASSED • O(N LOG N) VERIFIED')
         )
       );
     }
@@ -1112,27 +1115,27 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Mathematics Harmonic Geometry' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(61, 123, 255,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(47, 216, 112,0.4)', strokeWidth: 1.4 }),
           h('line', { x1: 36, y1: 125, x2: 324, y2: 125, stroke: 'rgba(255,255,255,0.16)', strokeWidth: 1 }),
           h('line', { x1: 180, y1: 32, x2: 180, y2: 218, stroke: 'rgba(255,255,255,0.16)', strokeWidth: 1 }),
-          h('circle', { cx: 180, cy: 125, r: 66, fill: 'none', stroke: 'rgba(61, 123, 255,0.3)', strokeWidth: 1.2, strokeDasharray: '4 4' }),
+          h('circle', { cx: 180, cy: 125, r: 66, fill: 'none', stroke: 'rgba(47, 216, 112,0.3)', strokeWidth: 1.2, strokeDasharray: '4 4' }),
           h('path', {
             d: 'M 36 125 C 84 35, 132 35, 180 125 C 228 215, 276 215, 324 125',
             fill: 'none',
-            stroke: 'rgba(61, 123, 255,0.35)',
+            stroke: 'rgba(47, 216, 112,0.35)',
             strokeWidth: 2,
           }),
           h('path', {
             d: 'M 36 125 C 84 35, 132 35, 180 125 C 228 215, 276 215, 324 125',
             fill: 'none',
-            stroke: '#8fb8ff',
+            stroke: '#8ff0b4',
             strokeWidth: 2.6,
             className: 'cp-svg-flow',
           }),
-          h('circle', { cx: 108, cy: 58, r: 5, fill: '#8fb8ff', className: 'cp-svg-pulse' }),
+          h('circle', { cx: 108, cy: 58, r: 5, fill: '#8ff0b4', className: 'cp-svg-pulse' }),
           h('circle', { cx: 180, cy: 125, r: 5, fill: '#FFFFFF' }),
-          h('circle', { cx: 252, cy: 192, r: 5, fill: '#8fb8ff', className: 'cp-svg-pulse' }),
-          h('text', { x: 34, y: 40, fill: '#8fb8ff', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// HARMONIC PROOF & INVARIANTS')
+          h('circle', { cx: 252, cy: 192, r: 5, fill: '#8ff0b4', className: 'cp-svg-pulse' }),
+          h('text', { x: 34, y: 40, fill: '#8ff0b4', fontSize: 10.5, fontFamily: 'DM Mono' }, '// HARMONIC PROOF & INVARIANTS')
         )
       );
     }
@@ -1144,24 +1147,24 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Engineering Structural Truss Blueprint' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(61, 123, 255,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(47, 216, 112,0.4)', strokeWidth: 1.4 }),
           h(
             'g',
             { className: 'cp-svg-spin-slow', style: { transformOrigin: '180px 128px' } },
-            h('circle', { cx: 180, cy: 128, r: 78, fill: 'none', stroke: 'rgba(61, 123, 255,0.28)', strokeWidth: 1.2, strokeDasharray: '10 6' })
+            h('circle', { cx: 180, cy: 128, r: 78, fill: 'none', stroke: 'rgba(47, 216, 112,0.28)', strokeWidth: 1.2, strokeDasharray: '10 6' })
           ),
           h('polygon', {
             points: '180,52 246,90 246,166 180,204 114,166 114,90',
-            fill: 'rgba(61, 123, 255,0.08)',
-            stroke: '#3d7bff',
+            fill: 'rgba(47, 216, 112,0.08)',
+            stroke: '#2fd870',
             strokeWidth: 2,
           }),
-          h('line', { x1: 114, y1: 90, x2: 246, y2: 166, stroke: '#8fb8ff', strokeWidth: 1.5, className: 'cp-svg-flow' }),
-          h('line', { x1: 246, y1: 90, x2: 114, y2: 166, stroke: '#8fb8ff', strokeWidth: 1.5, className: 'cp-svg-flow' }),
-          h('line', { x1: 180, y1: 52, x2: 180, y2: 204, stroke: 'rgba(143, 184, 255,0.5)', strokeWidth: 1.4 }),
-          h('circle', { cx: 180, cy: 128, r: 16, fill: '#12100C', stroke: '#8fb8ff', strokeWidth: 2 }),
-          h('circle', { cx: 180, cy: 128, r: 5, fill: '#8fb8ff', className: 'cp-svg-pulse' }),
-          h('text', { x: 34, y: 40, fill: '#8fb8ff', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// LOAD-BEARING PROTOTYPE CAD')
+          h('line', { x1: 114, y1: 90, x2: 246, y2: 166, stroke: '#8ff0b4', strokeWidth: 1.5, className: 'cp-svg-flow' }),
+          h('line', { x1: 246, y1: 90, x2: 114, y2: 166, stroke: '#8ff0b4', strokeWidth: 1.5, className: 'cp-svg-flow' }),
+          h('line', { x1: 180, y1: 52, x2: 180, y2: 204, stroke: 'rgba(143, 240, 180,0.5)', strokeWidth: 1.4 }),
+          h('circle', { cx: 180, cy: 128, r: 16, fill: '#12100C', stroke: '#8ff0b4', strokeWidth: 2 }),
+          h('circle', { cx: 180, cy: 128, r: 5, fill: '#8ff0b4', className: 'cp-svg-pulse' }),
+          h('text', { x: 34, y: 40, fill: '#8ff0b4', fontSize: 10.5, fontFamily: 'DM Mono' }, '// LOAD-BEARING PROTOTYPE CAD')
         )
       );
     }
@@ -1173,7 +1176,7 @@
         h(
           'svg',
           { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Technology Distributed Mesh' },
-          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(61, 123, 255,0.4)', strokeWidth: 1.4 }),
+          h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(47, 216, 112,0.4)', strokeWidth: 1.4 }),
           [
             { x1: 136, y1: 108, x2: 68, y2: 68 },
             { x1: 224, y1: 108, x2: 292, y2: 68 },
@@ -1183,16 +1186,16 @@
             h(
               Fragment,
               { key: i },
-              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: 'rgba(61, 123, 255,0.28)', strokeWidth: 1.6 }),
-              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: '#8fb8ff', strokeWidth: 1.8, className: 'cp-svg-flow' }),
-              h('circle', { cx: edge.x2, cy: edge.y2, r: 12, fill: '#14110C', stroke: '#8fb8ff', strokeWidth: 1.8 }),
-              h('circle', { cx: edge.x2, cy: edge.y2, r: 4, fill: '#8fb8ff', className: 'cp-svg-pulse' })
+              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: 'rgba(47, 216, 112,0.28)', strokeWidth: 1.6 }),
+              h('line', { x1: edge.x1, y1: edge.y1, x2: edge.x2, y2: edge.y2, stroke: '#8ff0b4', strokeWidth: 1.8, className: 'cp-svg-flow' }),
+              h('circle', { cx: edge.x2, cy: edge.y2, r: 12, fill: '#14110C', stroke: '#8ff0b4', strokeWidth: 1.8 }),
+              h('circle', { cx: edge.x2, cy: edge.y2, r: 4, fill: '#8ff0b4', className: 'cp-svg-pulse' })
             )
           ),
-          h('rect', { x: 134, y: 94, width: 92, height: 68, rx: 12, fill: 'rgba(61, 123, 255,0.16)', stroke: '#8fb8ff', strokeWidth: 2 }),
-          h('text', { x: 180, y: 125, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'JetBrains Mono', fontWeight: 700 }, 'CORE // ᛏ'),
-          h('text', { x: 180, y: 143, textAnchor: 'middle', fill: '#8fb8ff', fontSize: 9, fontFamily: 'JetBrains Mono' }, 'ACTIVE MESH'),
-          h('text', { x: 34, y: 40, fill: '#8fb8ff', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// EMERGING SYSTEMS TOPOLOGY')
+          h('rect', { x: 134, y: 94, width: 92, height: 68, rx: 12, fill: 'rgba(47, 216, 112,0.16)', stroke: '#8ff0b4', strokeWidth: 2 }),
+          h('text', { x: 180, y: 125, textAnchor: 'middle', fill: '#FFFFFF', fontSize: 11, fontFamily: 'DM Mono', fontWeight: 700 }, 'CORE // ᛏ'),
+          h('text', { x: 180, y: 143, textAnchor: 'middle', fill: '#8ff0b4', fontSize: 9, fontFamily: 'DM Mono' }, 'ACTIVE MESH'),
+          h('text', { x: 34, y: 40, fill: '#8ff0b4', fontSize: 10.5, fontFamily: 'DM Mono' }, '// EMERGING SYSTEMS TOPOLOGY')
         )
       );
     }
@@ -1203,13 +1206,13 @@
       h(
         'svg',
         { viewBox: '0 0 360 250', width: '100%', style: { height: 'auto' }, role: 'img', 'aria-label': 'Science Quantum Orbital Model' },
-        h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(61, 123, 255,0.4)', strokeWidth: 1.4 }),
-        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(-26 180 130)', fill: 'none', stroke: '#3d7bff', strokeWidth: 1.6, className: 'cp-svg-flow' }),
-        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(26 180 130)', fill: 'none', stroke: 'rgba(143, 184, 255,0.75)', strokeWidth: 1.6, className: 'cp-svg-flow' }),
+        h('rect', { x: 16, y: 16, width: 328, height: 218, rx: 14, fill: '#0D0B08', stroke: 'rgba(47, 216, 112,0.4)', strokeWidth: 1.4 }),
+        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(-26 180 130)', fill: 'none', stroke: '#2fd870', strokeWidth: 1.6, className: 'cp-svg-flow' }),
+        h('ellipse', { cx: 180, cy: 130, rx: 104, ry: 36, transform: 'rotate(26 180 130)', fill: 'none', stroke: 'rgba(143, 240, 180,0.75)', strokeWidth: 1.6, className: 'cp-svg-flow' }),
         h('ellipse', { cx: 180, cy: 130, rx: 36, ry: 92, fill: 'none', stroke: 'rgba(255,255,255,0.28)', strokeWidth: 1.3 }),
-        h('circle', { cx: 180, cy: 130, r: 22, fill: 'rgba(143, 184, 255,0.18)', className: 'cp-svg-pulse' }),
-        h('circle', { cx: 180, cy: 130, r: 11, fill: '#8fb8ff' }),
-        h('text', { x: 34, y: 40, fill: '#8fb8ff', fontSize: 10.5, fontFamily: 'JetBrains Mono' }, '// EMPIRICAL DISCOVERY LAB')
+        h('circle', { cx: 180, cy: 130, r: 22, fill: 'rgba(143, 240, 180,0.18)', className: 'cp-svg-pulse' }),
+        h('circle', { cx: 180, cy: 130, r: 11, fill: '#8ff0b4' }),
+        h('text', { x: 34, y: 40, fill: '#8ff0b4', fontSize: 10.5, fontFamily: 'DM Mono' }, '// EMPIRICAL DISCOVERY LAB')
       )
     );
   }
@@ -1238,15 +1241,15 @@
         --cp-bg: #060608;
         --cp-bg-elev: #0E0D10;
         --cp-bg-card: rgba(17, 15, 13, 0.76);
-        --cp-gold: #3d7bff;
-        --cp-yellow: #8fb8ff;
+        --cp-gold: #2fd870;
+        --cp-yellow: #8ff0b4;
         --cp-text: #F7F4ED;
         --cp-muted: #A69F92;
-        --cp-border: rgba(229, 184, 63, 0.2);
+        --cp-border: rgba(200, 245, 66, 0.2);
         --cp-border-strong: rgba(255, 216, 77, 0.58);
         --cp-font-display: 'Cinzel', Georgia, serif;
         --cp-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        --cp-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --cp-font-mono: 'DM Mono', ui-monospace, monospace;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -1256,11 +1259,11 @@
         font-family: var(--cp-font-sans);
         background-color: var(--cp-bg);
         background-image:
-          radial-gradient(circle at 82% 8%, rgba(229, 184, 63, 0.14), transparent 38%),
+          radial-gradient(circle at 82% 8%, rgba(200, 245, 66, 0.14), transparent 38%),
           radial-gradient(circle at 14% 36%, rgba(196, 136, 28, 0.08), transparent 44%),
-          radial-gradient(circle at 85% 74%, rgba(229, 184, 63, 0.08), transparent 42%),
-          linear-gradient(rgba(229, 184, 63, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(229, 184, 63, 0.03) 1px, transparent 1px);
+          radial-gradient(circle at 85% 74%, rgba(200, 245, 66, 0.08), transparent 42%),
+          linear-gradient(rgba(200, 245, 66, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(200, 245, 66, 0.03) 1px, transparent 1px);
         background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
         color: var(--cp-text);
         line-height: 1.65;
@@ -1304,7 +1307,7 @@
         top: 0;
         left: 0;
         height: 2.5px;
-        background: linear-gradient(90deg, #C89624, #8fb8ff, #FFF4D2);
+        background: linear-gradient(90deg, #C89624, #8ff0b4, #FFF4D2);
         box-shadow: 0 0 12px rgba(255, 216, 77, 0.85);
         z-index: 100;
         transform-origin: left center;
@@ -1312,7 +1315,7 @@
       }
 
       .cp-container { width: min(1180px, calc(100% - 2.5rem)); margin: 0 auto; }
-      .cp-section { padding: 6rem 0; position: relative; border-top: 1px solid rgba(229, 184, 63, 0.12); }
+      .cp-section { padding: 6rem 0; position: relative; border-top: 1px solid rgba(200, 245, 66, 0.12); }
       .cp-eyebrow {
         font-family: var(--cp-font-mono);
         font-size: 0.75rem;
@@ -1369,9 +1372,9 @@
         border-radius: 0.65rem;
         display: grid;
         place-items: center;
-        background: linear-gradient(145deg, rgba(229, 184, 63, 0.2), rgba(229, 184, 63, 0.05));
+        background: linear-gradient(145deg, rgba(200, 245, 66, 0.2), rgba(200, 245, 66, 0.05));
         border: 1px solid var(--cp-border-strong);
-        box-shadow: 0 0 20px rgba(229, 184, 63, 0.18);
+        box-shadow: 0 0 20px rgba(200, 245, 66, 0.18);
         transition: transform 0.3s ease;
       }
       .cp-brand:hover .cp-brand__mark { transform: rotate(-6deg) scale(1.06); }
@@ -1403,7 +1406,7 @@
       .cp-nav__link.is-active::after, .cp-nav__link:hover::after { transform: scaleX(1); transform-origin: left; }
       .cp-nav__toggle {
         display: none;
-        background: rgba(229, 184, 63, 0.1);
+        background: rgba(200, 245, 66, 0.1);
         border: 1px solid var(--cp-border-strong);
         color: var(--cp-yellow);
         padding: 0.48rem 0.85rem;
@@ -1434,18 +1437,18 @@
       .cp-btn:hover { transform: translateY(-2px); }
       .cp-btn:active { transform: translateY(0); }
       .cp-btn--gold {
-        background: linear-gradient(135deg, #3d7bff 0%, #8fb8ff 55%, #F0C44B 100%);
+        background: linear-gradient(135deg, #2fd870 0%, #8ff0b4 55%, #F0C44B 100%);
         color: #120E05;
-        box-shadow: 0 10px 28px rgba(229, 184, 63, 0.3);
+        box-shadow: 0 10px 28px rgba(200, 245, 66, 0.3);
       }
       .cp-btn--gold:hover { box-shadow: 0 14px 36px rgba(255, 216, 77, 0.45); }
       .cp-btn--outline {
-        background: rgba(229, 184, 63, 0.07);
+        background: rgba(200, 245, 66, 0.07);
         border-color: var(--cp-border-strong);
         color: var(--cp-yellow);
         backdrop-filter: blur(8px);
       }
-      .cp-btn--outline:hover { background: rgba(229, 184, 63, 0.16); border-color: var(--cp-yellow); }
+      .cp-btn--outline:hover { background: rgba(200, 245, 66, 0.16); border-color: var(--cp-yellow); }
 
       /* Hero */
       .cp-hero {
@@ -1477,13 +1480,13 @@
         gap: 0.65rem;
         padding: 0.45rem 1rem;
         border-radius: 999px;
-        background: rgba(229, 184, 63, 0.11);
+        background: rgba(200, 245, 66, 0.11);
         border: 1px solid var(--cp-border-strong);
         font-family: var(--cp-font-mono);
         font-size: 0.73rem;
         color: var(--cp-yellow);
         margin-bottom: 1.45rem;
-        box-shadow: 0 0 24px rgba(229, 184, 63, 0.16);
+        box-shadow: 0 0 24px rgba(200, 245, 66, 0.16);
       }
       .cp-hero__title {
         font-family: var(--cp-font-display);
@@ -1492,10 +1495,10 @@
         line-height: 1.05;
         letter-spacing: 0.025em;
         margin: 0 0 1.3rem;
-        background: linear-gradient(180deg, #FFFFFF 18%, #FFE27A 64%, #C89624 100%);
+        background: linear-gradient(180deg, #FFFFFF 18%, #e6ff94 64%, #C89624 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 8px 28px rgba(229, 184, 63, 0.22));
+        filter: drop-shadow(0 8px 28px rgba(200, 245, 66, 0.22));
       }
       .cp-hero__desc { font-size: 1.14rem; color: #DDD6C8; margin: 0 0 2.15rem; max-width: 54ch; }
       .cp-hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -1529,7 +1532,7 @@
       .cp-card:hover {
         transform: translateY(-4px);
         border-color: var(--cp-border-strong);
-        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 26px rgba(229, 184, 63, 0.12);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 26px rgba(200, 245, 66, 0.12);
       }
       .cp-card:hover::before { opacity: 1; }
 
@@ -1546,12 +1549,12 @@
         width: 2.5rem;
         height: 2.5rem;
         border-radius: 0.65rem;
-        background: linear-gradient(145deg, rgba(255, 216, 77, 0.2), rgba(229, 184, 63, 0.06));
+        background: linear-gradient(145deg, rgba(255, 216, 77, 0.2), rgba(200, 245, 66, 0.06));
         border: 1px solid var(--cp-border-strong);
         color: var(--cp-yellow);
         font-size: 1.2rem;
         font-weight: 700;
-        box-shadow: 0 0 16px rgba(229, 184, 63, 0.15);
+        box-shadow: 0 0 16px rgba(200, 245, 66, 0.15);
       }
 
       /* STEM Interactive Tabs */
@@ -1576,8 +1579,8 @@
         border-color: var(--cp-yellow);
         color: #120E05;
         font-weight: 700;
-        background: linear-gradient(135deg, #3d7bff 0%, #8fb8ff 100%);
-        box-shadow: 0 8px 22px rgba(229, 184, 63, 0.28);
+        background: linear-gradient(135deg, #2fd870 0%, #8ff0b4 100%);
+        box-shadow: 0 8px 22px rgba(200, 245, 66, 0.28);
       }
       .cp-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
       .cp-chip {
@@ -1585,8 +1588,8 @@
         border-radius: 999px;
         font-family: var(--cp-font-mono);
         font-size: 0.73rem;
-        background: rgba(229, 184, 63, 0.08);
-        border: 1px solid rgba(229, 184, 63, 0.24);
+        background: rgba(200, 245, 66, 0.08);
+        border: 1px solid rgba(200, 245, 66, 0.24);
         color: #EFE9DC;
       }
 
@@ -1603,8 +1606,8 @@
         font-weight: 900;
         font-size: 0.96rem;
         color: #120E05;
-        background: linear-gradient(135deg, #3d7bff 0%, #8fb8ff 100%);
-        box-shadow: 0 6px 18px rgba(229, 184, 63, 0.28);
+        background: linear-gradient(135deg, #2fd870 0%, #8ff0b4 100%);
+        box-shadow: 0 6px 18px rgba(200, 245, 66, 0.28);
         flex-shrink: 0;
       }
       .cp-badge-gold {
@@ -1717,7 +1720,7 @@
             h(
               'span',
               null,
-              h('span', { className: 'cp-brand__title' }, 'Klique STEM'),
+              h('span', { className: 'cp-brand__title' }, 'Sprout2STEM'),
               h('span', { className: 'cp-brand__sub' }, 'South Brunswick')
             )
           ),
@@ -1779,7 +1782,7 @@
             h('span', { className: 'cp-dot', 'aria-hidden': 'true' }),
             h('span', null, 'South Brunswick High School • Featured chapter')
           ),
-          (() => { let n = 0; return h('h1', { className: 'cp-hero__title', 'aria-label': 'Forge your path in STEM' }, ['Forge', 'your', 'path', 'in', 'STEM'].map((w, i) => h('span', { key: w, className: 'nx-w', 'aria-hidden': 'true' }, Array.from(w).map((c, j) => h('span', { key: j, className: 'nx-c', style: { '--c': n++ } }, c)), i < 4 ? h('span', { className: 'nx-sp' }, '\u00a0') : null))); })(),
+          (() => { let n = 0; return h('h1', { className: 'cp-hero__title', 'aria-label': 'Grow your path in STEM' }, ['Grow', 'your', 'path', 'in', 'STEM'].map((w, i) => h('span', { key: w, className: 'nx-w', 'aria-hidden': 'true' }, Array.from(w).map((c, j) => h('span', { key: j, className: 'nx-c', style: { '--c': n++ } }, c)), i < 4 ? h('span', { className: 'nx-sp' }, '\u00a0') : null))); })(),
           h(
             'p',
             { className: 'cp-hero__desc cp-hero__stagger-3' },
@@ -1814,7 +1817,7 @@
             h(
               'p',
               { className: 'cp-lead' },
-              'Klique STEM empowers high school students to explore technical disciplines hands-on, build real projects together, and expand educational opportunities across our school community.'
+              'Sprout2STEM empowers high school students to explore technical disciplines hands-on, build real projects together, and expand educational opportunities across our school community.'
             ),
             h(
               'div',
@@ -1822,12 +1825,17 @@
               h(
                 'a',
                 { href: SOCIAL_LINKS.instagram, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--outline' },
-                'Instagram @klique_stem'
+                'Instagram'
               ),
               h(
                 'a',
                 { href: SOCIAL_LINKS.youtube, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--outline' },
-                'YouTube @Klique-Stem'
+                'YouTube'
+              ),
+              h(
+                'a',
+                { href: SOCIAL_LINKS.tiktok, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--outline' },
+                'TikTok'
               )
             )
           ),
@@ -2086,7 +2094,7 @@
       setErrors(errs);
       if (Object.keys(errs).length) {  setTimeout(() => ref.current.querySelector('[data-bad="1"]')?.focus(), 0); return; }
       setBusy(true); setFormError('');
-      try { const r = await KliqueService.rsvp(ev.id, form); setResult(r); onDone && onDone(); }
+      try { const r = await Sprout2Service.rsvp(ev.id, form); setResult(r); onDone && onDone(); }
       catch (err) { setFormError(err && err.message ? err.message : 'Could not send your RSVP. Please try again.'); }
       finally { setBusy(false); }
     };
@@ -2175,7 +2183,7 @@
         h('p', { className: 'cp-lead' }, 'Stay updated on upcoming South Brunswick High School chapter meetings, hands-on workshops, and announcements. RSVP below to hold your spot.'),
         cats.length > 2 && list.length >= 3 ? h('div', { className: 'ev-filters', role: 'group', 'aria-label': 'Filter events' }, cats.map((c) => h('button', { key: c, type: 'button', className: 'ev-filter' + (c === filter ? ' is-on' : ''), 'aria-pressed': c === filter, onClick: () => setFilter(c) }, c))) : null,
         shown.length ? h('div', { className: 'cp-grid-2 ev-grid' }, shown.map((ev) => h(EventCard, { key: ev.id, ev, onRsvp: (e) => setRsvpFor(e.id) })))
-          : h('p', { className: 'ev-empty' }, 'No events here yet. Follow @sbcodepatch on Instagram for updates.')
+          : h('p', { className: 'ev-empty' }, 'No events here yet. Follow @sbsprout2stem on Instagram, YouTube and TikTok for updates.')
       ),
       openEv ? h(RsvpDialog, { ev: openEv, onClose: () => setRsvpFor(null), onDone: reload }) : null
     );
@@ -2248,7 +2256,7 @@
     const mounted = useRef(false);
     const restored = useRef(false);
 
-    useEffect(() => { let on = true; KliqueService.getApplicationConfig().then((c) => on && setCfg(c || null)); return () => { on = false; }; }, []);
+    useEffect(() => { let on = true; Sprout2Service.getApplicationConfig().then((c) => on && setCfg(c || null)); return () => { on = false; }; }, []);
 
     /* Restore an unfinished application after an accidental refresh (this tab only). */
     useEffect(() => {
@@ -2314,7 +2322,7 @@
       setBusy(true); setFormError('');
       try {
         const payload = { path, departments: path === 'join' ? picked : [], answers: { general: answers.general, departments: Object.fromEntries(picked.map((d) => [d, answers.departments[d] || {}])) }, website: hp };
-        const res = await KliqueService.submitApplication(payload);
+        const res = await Sprout2Service.submitApplication(payload);
         try { sessionStorage.removeItem('cp-apply'); } catch (_) {}
         setReceipt({ ...res, path, picked: path === 'join' ? picked : [], name: (answers.general.name || '').trim() });
       } catch (err) {
@@ -2331,7 +2339,7 @@
     const title = (text, sub) => h('div', { className: 'ap-head' }, h('h3', { ref: topRef, tabIndex: -1, className: 'ap-title' }, text), sub ? h('p', { className: 'ap-sub' }, sub) : null);
 
     if (cfg === undefined) return card([title('Apply to the chapter'), h('p', { className: 'ap-sub' }, 'Loading the application...')]);
-    if (cfg === null) return card([title('Apply to the chapter'), h('p', { className: 'ap-sub' }, 'The application could not load right now. Please refresh in a minute, or message @sbcodepatch on Instagram.')]);
+    if (cfg === null) return card([title('Apply to the chapter'), h('p', { className: 'ap-sub' }, 'The application could not load right now. Please refresh in a minute, or message @sbsprout2stem on Instagram.')]);
 
     /* ---- Done ---- */
     if (receipt) {
@@ -2487,26 +2495,27 @@
             'div',
             { className: 'nx-foot__brand' },
             h(VikingShieldLogo),
-            h('div', null, h('div', { className: 'nx-foot__name' }, 'Klique STEM'), h('div', { className: 'nx-foot__sub' }, 'South Brunswick High School Vikings Chapter'))
+            h('div', null, h('div', { className: 'nx-foot__name' }, 'Sprout2STEM'), h('div', { className: 'nx-foot__sub' }, 'South Brunswick High School Chapter'))
           ),
           h(
             'nav',
             { className: 'nx-foot__links', 'aria-label': 'Footer' },
             NAV_ITEMS.map((item) => h('a', { key: item.id, href: '#' + item.id }, item.label)),
             h('a', { href: SOCIAL_LINKS.instagram, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'),
-            h('a', { href: SOCIAL_LINKS.youtube, target: '_blank', rel: 'noopener noreferrer' }, 'YouTube')
+            h('a', { href: SOCIAL_LINKS.youtube, target: '_blank', rel: 'noopener noreferrer' }, 'YouTube'),
+            h('a', { href: SOCIAL_LINKS.tiktok, target: '_blank', rel: 'noopener noreferrer' }, 'TikTok')
           )
         ),
         h(
           'div',
           { className: 'nx-credit' },
           h('span', { className: 'nx-credit__label' }, 'Designed and developed by'),
-          h('strong', { className: 'nx-credit__name' }, 'Aakshat Hariharan')
+          h('strong', { className: 'nx-credit__name' }, 'SBCPS Coding Department')
         ),
         h(
           'div',
           { className: 'nx-foot__bottom' },
-          h('span', null, '\u00a9 ' + new Date().getFullYear() + ' Klique STEM. South Brunswick, New Jersey.'),
+          h('span', null, '\u00a9 ' + new Date().getFullYear() + ' Sprout2STEM. South Brunswick, New Jersey.'),
           h('a', { href: '#home' }, 'Back to top')
         )
       )
@@ -2517,7 +2526,7 @@
      7. ROOT APPLICATION & DOM MOUNT
      ========================================================================== */
 
-  function KliqueApp() {
+  function Sprout2App() {
     const reducedMotion = usePrefersReducedMotion();
     const scrollProgress = useScrollProgress();
     const [activeSection, setActiveSection] = useState('home');
@@ -2533,10 +2542,10 @@
 
       let cancelled = false;
       Promise.all([
-        KliqueService.getTeamRoster(),
-        KliqueService.getStemDisciplines(),
-        KliqueService.getChapterStats(),
-        KliqueService.getEvents(),
+        Sprout2Service.getTeamRoster(),
+        Sprout2Service.getStemDisciplines(),
+        Sprout2Service.getChapterStats(),
+        Sprout2Service.getEvents(),
       ]).then(([teamData, stemData, statsData, eventsData]) => {
         if (cancelled) return;
         setRoster(teamData);
@@ -2593,7 +2602,7 @@
       document.body.appendChild(container);
     }
     const root = createRoot(container);
-    root.render(h(KliqueApp));
+    root.render(h(Sprout2App));
   }
 
   if (document.readyState === 'loading') {
