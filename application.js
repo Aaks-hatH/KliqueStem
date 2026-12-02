@@ -20,7 +20,7 @@ const ABOUT = [
   { id: 'name', label: 'Full name', type: 'text', required: true, max: 100, autoComplete: 'name', placeholder: 'Your full name' },
   { id: 'email', label: 'Email', type: 'email', required: true, max: 160, autoComplete: 'email', placeholder: 'student@example.com', help: 'We reply here. A school email is fine.' },
   { id: 'grade', label: 'Grade next year', type: 'select', required: true, options: [...GRADES, 'Other'], help: 'Your grade during the upcoming school year.' },
-  { id: 'why', label: 'Why do you want to join Klique STEM?', type: 'textarea', required: true, min: 30, max: 800, placeholder: 'A few sentences is plenty.' },
+  { id: 'why', label: 'Why do you want to join Sprout2STEM?', type: 'textarea', required: true, min: 30, max: 800, placeholder: 'A few sentences is plenty.' },
   { id: 'availability', label: 'Which meeting times can you usually make?', type: 'checkbox', required: true, options: ['After school', 'Lunch', 'Weekends', 'Evenings (online)'], help: 'Pick all that could work.' },
   { id: 'referral', label: 'How did you hear about us?', type: 'select', required: false, options: ['A friend', 'A teacher or advisor', 'Instagram', 'An event or fair', 'Other'] },
 ];
@@ -76,7 +76,7 @@ const DEPARTMENTS = {
       { id: 'focus', label: 'Where do you want to help?', type: 'checkbox', required: true, options: ['Social media', 'Graphic design', 'Photography', 'Video editing', 'Writing / newsletter', 'Outreach to schools'] },
       { id: 'tools', label: 'Tools you use', type: 'text', required: false, max: 200, placeholder: 'Canva, Photoshop, CapCut, Figma...' },
       { id: 'portfolio', label: 'Link to your work (optional)', type: 'url', required: false, max: 200, placeholder: 'https://' },
-      { id: 'idea', label: 'Pitch one post or campaign idea for Klique STEM', type: 'textarea', required: true, min: 30, max: 800 },
+      { id: 'idea', label: 'Pitch one post or campaign idea for Sprout2STEM', type: 'textarea', required: true, min: 30, max: 800 },
       { id: 'media', label: 'Are you comfortable being photographed or filmed at chapter events?', type: 'radio', required: true, options: ['Yes', 'Prefer to stay behind the camera', 'No'] },
     ],
   },
