@@ -1,5 +1,5 @@
 'use strict';
-/* Klique STEM volunteer mountain. Data comes from /api/hours/leaderboard and is re-fetched every 45s
+/* Sprout2STEM volunteer mountain. Data comes from /api/hours/leaderboard and is re-fetched every 45s
    (and when the tab regains focus). When a rankings change is detected, the whole climb is rebuilt in place. */
 const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ss=t=>t*t*(3-2*t);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,7 +18,7 @@ let W0,H0,IW,IH,K0,SPAN=0,target=0,cur=0,vel=0,last=0,raf=0,mx=0,my=0,tmx=0,tmy=
 /* ---------- content builders ---------- */
 const tied=o=>data.filter(x=>x.t===o.t).length>1;
 const card=o=>`<a class="card r${o.rank<4?o.rank:0}" href="#m=${o.id}" data-id="${o.id}"><div class="rk"><span>#${o.rank}</span>${[,'GOLD','SILVER','BRONZE'][o.rank]||''}${tied(o)?' TIED':''}</div><h3>${esc(o.name)}</h3><p class="hr">${fmt(o.t)}</p><div class="el"><i style="width:${Math.round(o.e*100)}%"></i></div><small>${esc(o.department.toUpperCase())}<span>ELEVATION ${Math.round(o.e*100)}%</span></small></a>`;
-const heroHtml=`<p class="kick">SB CHAPTER | KLIQUE STEM</p><h1>EVERY HOUR<br><span class="gd">TAKES YOU HIGHER.</span></h1><p class="lede">Recognizing the dedication, commitment, and contributions of our South Brunswick High School volunteers.</p><p class="cue">SCROLL TO BEGIN YOUR ASCENT <b>↓</b></p>`;
+const heroHtml=`<p class="kick">SB CHAPTER | SPROUT2STEM</p><h1>EVERY HOUR<br><span class="gd">TAKES YOU HIGHER.</span></h1><p class="lede">Recognizing the dedication, commitment, and contributions of our South Brunswick High School volunteers.</p><p class="cue">SCROLL TO BEGIN YOUR ASCENT <b>↓</b></p>`;
 const statsHtml=()=>`<p class="kick">MIDWAY CAMP</p><h2>The climb so far</h2><div class="stats">${tdefs.map(d=>`<div class="tile"><b>0</b><span>${d[0]}</span></div>`).join('')}</div>`;
 function summitHtml(){
   if(!max)return`<p class="kick" style="--k:0">BASE CAMP</p><h2 class="gd" style="--k:.5">THE MOUNTAIN AWAITS</h2><p class="sub" style="--k:1.2">No hours have been approved yet. The first volunteer to log time sets the route.</p>`;
@@ -103,9 +103,9 @@ const cv=$('#fx'),cx=cv.getContext('2d'),stars=Array.from({length:110},()=>({x:M
 let FW,FH,sp=[],G=0,PX=0,PY=0,S=1,vis=1,fr=0,fl=0;
 function fxSize(){const d=Math.min(devicePixelRatio||1,1.5);FW=W0;FH=H0;cv.width=FW*d;cv.height=FH*d;cx.setTransform(d,0,0,d,0,0)}
 function fx(now){fr=0;const dt=Math.min(.05,(now-fl)/1e3||.016);fl=now;cx.clearRect(0,0,FW,FH);if(S<=.01&&G<=.05&&!sp.length)return;cx.globalCompositeOperation='lighter';
-for(const s of stars){cx.fillStyle=`rgba(230,220,255,${S*(.4+.35*Math.sin(now/1e3*s.s+s.p))})`;cx.fillRect(s.x*FW,s.y*FH,s.r,s.r)}
+for(const s of stars){cx.fillStyle=`rgba(220,255,236,${S*(.4+.35*Math.sin(now/1e3*s.s+s.p))})`;cx.fillRect(s.x*FW,s.y*FH,s.r,s.r)}
 if(G>.05&&!reduce.matches){if(sp.length<70&&Math.random()<G*.6)sp.push({x:PX+(Math.random()-.5)*FW*.5,y:PY+Math.random()*FH*.45+20,vx:(Math.random()-.5)*14,vy:-(18+Math.random()*40),l:0,L:2.5+Math.random()*2,r:Math.random()*1.8+.6})}
-sp=sp.filter(q=>(q.l+=dt)<q.L);for(const q of sp){q.x+=q.vx*dt;q.y+=q.vy*dt;cx.fillStyle=`rgba(255,214,130,${Math.sin(Math.PI*q.l/q.L)*.85*G})`;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.3);cx.fill()}
+sp=sp.filter(q=>(q.l+=dt)<q.L);for(const q of sp){q.x+=q.vx*dt;q.y+=q.vy*dt;cx.fillStyle=`rgba(217,255,130,${Math.sin(Math.PI*q.l/q.L)*.85*G})`;cx.beginPath();cx.arc(q.x,q.y,q.r,0,6.3);cx.fill()}
 if(vis&&!reduce.matches)fr=requestAnimationFrame(fx)}
 const fxStart=()=>{if(!fr){fl=performance.now();fr=requestAnimationFrame(fx)}};
 /* Catmull-Rom path through every beat's camera: no stops between beats, ends ease in and out */
