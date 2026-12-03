@@ -16,8 +16,13 @@
     <link rel="stylesheet" href="./rsvp.css" />
     <link rel="stylesheet" href="./apply.css" />
     <link rel="stylesheet" href="./theme.css" />
+    <!-- PlanIt-style home: Hanken Grotesk + Geist Mono, cinematic layer in S2S green -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./pi-home.css" />
     <!-- Agentic build intro, spatial 3D scroll canvas, liquid cursor. Runs before the React bundle. -->
     <script src="./fx.js"></script>
+    <!-- PlanIt cinematic engine: agent cursors, selection frames, scroll motion. Fails open. -->
+    <script src="./pi-fx.js"></script>
     <!-- failsafe: never leave a visitor on a blank page, whatever happens to the intro -->
     <script>setTimeout(function(){var b=document.body,i=document.getElementById("ag-intro");if(b.classList.contains("nx-loading")){b.classList.remove("nx-loading");b.classList.add("nx-ready");if(i)i.remove();}},20000);</script>
   </head>
