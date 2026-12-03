@@ -1765,34 +1765,139 @@
     );
   }
 
+  /* ---- PlanIt-style cinematic home: hero slab, facts, marquees, statement, numbers ---- */
+  const PI_CODE = [
+    [['k', 'async function '], ['f', 'growSolution'], ['', '(input) {']],
+    [['', '  '], ['k', 'const '], ['', 'ast = '], ['f', 'parseSteps'], ['', '(input);']],
+    [['', '  '], ['k', 'const '], ['', 'best = '], ['f', 'reduceGraph'], ['', '(ast);']],
+    [['', '  '], ['k', 'return '], ['f', 'deployToChapter'], ['', '(best);']],
+    [['', '}']],
+  ];
+
+  function HeroSlab() {
+    return h(
+      'div',
+      { className: 'pi-tbw', 'data-heroslab': '', 'data-b': '' },
+      h('span', { className: 'pi-halo', 'aria-hidden': 'true' }),
+      h(
+        'div',
+        { className: 'pi-tb-in pi-slab' },
+        h('div', { className: 'pi-slab-bar' }, h('i'), h('i'), h('i'), h('span', null, 'Sprout2STEM · South Brunswick')),
+        h(
+          'div',
+          { className: 'pi-slab-body' },
+          h(
+            'div',
+            { className: 'pi-term' },
+            PI_CODE.map((line, i) =>
+              h('div', { key: i, className: 'pi-ln', style: { '--i': i } }, line.map((t, j) => h('span', { key: j, className: t[0] ? 'pi-' + t[0] : undefined }, t[1])))
+            ),
+            h('div', { className: 'pi-ok', style: { '--i': PI_CODE.length } }, h('i'), 'Build passed')
+          ),
+          h(
+            'div',
+            { className: 'pi-tiles' },
+            STEM_DISCIPLINES.map((d, i) =>
+              h('div', { key: d.id, className: 'pi-tile', style: { '--i': i } }, h('b', null, d.short), h('small', null, d.code))
+            )
+          ),
+          h(
+            'svg',
+            { className: 'pi-grow', viewBox: '0 0 320 70', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+            h('path', { className: 'pi-grow__fill', d: 'M0 70 C40 66 70 60 110 48 S190 24 230 16 S300 6 320 4 L320 70 Z' }),
+            h('path', { className: 'pi-grow__line', d: 'M0 70 C40 66 70 60 110 48 S190 24 230 16 S300 6 320 4' })
+          )
+        ),
+        h('span', { className: 'pi-scan', 'aria-hidden': 'true' }),
+        h('span', { className: 'pi-corner tl' }),
+        h('span', { className: 'pi-corner tr' }),
+        h('span', { className: 'pi-corner bl' }),
+        h('span', { className: 'pi-corner br' })
+      ),
+      h('span', { className: 'pi-pin p1' }, h('i'), 'Computer Science'),
+      h('span', { className: 'pi-pin p2' }, h('i'), 'Mathematics'),
+      h('span', { className: 'pi-pin p3' }, h('i'), 'Science')
+    );
+  }
+
   function HeroSection({ reducedMotion }) {
     return h(
       'section',
-      { id: 'home', className: 'cp-hero' },
+      { id: 'home', className: 'cp-hero pi-hero' },
       h(HeroThreeCanvas, { reducedMotion }),
       h(
         'div',
-        { className: 'cp-container' },
+        { className: 'cp-container pi-hero__grid' },
         h(
           'div',
-          { className: 'cp-hero__content' },
-          h(
-            'div',
-            { className: 'cp-hero__badge cp-hero__stagger-1' },
-            h('span', { className: 'cp-dot', 'aria-hidden': 'true' }),
-            h('span', null, 'South Brunswick High School • Featured chapter')
-          ),
-          (() => { let n = 0; return h('h1', { className: 'cp-hero__title', 'aria-label': 'Grow your path in STEM' }, ['Grow', 'your', 'path', 'in', 'STEM'].map((w, i) => h('span', { key: w, className: 'nx-w', 'aria-hidden': 'true' }, Array.from(w).map((c, j) => h('span', { key: j, className: 'nx-c', style: { '--c': n++ } }, c)), i < 4 ? h('span', { className: 'nx-sp' }, '\u00a0') : null))); })(),
+          { className: 'cp-hero__content pi-hero__copy' },
+          h('span', { className: 'pi-kick', 'data-b': '' }, h('i', { 'aria-hidden': 'true' }), 'South Brunswick High School • Featured chapter'),
+          h('h1', { className: 'pi-h1', 'data-b': '' }, 'Grow your', h('br'), h('em', null, 'path in STEM')),
           h(
             'p',
-            { className: 'cp-hero__desc cp-hero__stagger-3' },
+            { className: 'pi-lead', 'data-b': '' },
             'Accessible STEM education powered by student collaboration across computer science, mathematics, and scientific discovery.'
           ),
           h(
             'div',
-            { className: 'cp-hero__actions cp-hero__stagger-4' },
+            { className: 'cp-hero__actions', 'data-b': '' },
             h('a', { href: '#stem', className: 'cp-btn cp-btn--gold' }, 'Explore STEM'),
             h('a', { href: '#contact', className: 'cp-btn cp-btn--outline' }, 'Join the Chapter')
+          )
+        ),
+        h(HeroSlab)
+      )
+    );
+  }
+
+  function PiInterlude({ stats }) {
+    const facts = [
+      ['Student-led', 'Built and run by students at South Brunswick High School'],
+      ['Accessible', 'STEM education that is open to everyone'],
+      ['Three disciplines', 'Computer science, mathematics and science'],
+      ['Four departments', 'Coding, Mathematics, Marketing and Science'],
+    ];
+    const beltA = ['Computer Science', 'Mathematics', 'Science', 'Student-led', 'Accessible', 'Hands-on'];
+    const beltB = ['Code', 'Proofs', 'Experiments', 'Projects', 'Community', 'Curiosity'];
+    const belt = (words, tag) =>
+      [0, 1, 2, 3].map((r) => words.map((w) => h('span', { key: tag + r + w }, w)));
+    const statement =
+      'Sprout2STEM empowers high school students to explore technical disciplines hands-on, build real projects together, and expand educational opportunities across our school community.'.split(' ');
+    const s0 = (stats && stats[0] && stats[0].numeric) || 14;
+    const s1 = (stats && stats[1] && stats[1].numeric) || 4;
+    const numbers = [
+      [s0, 'Student members'],
+      [s1, 'Departments'],
+      [STEM_DISCIPLINES.length, 'STEM disciplines'],
+      [1, 'Featured chapter'],
+    ];
+    return h(
+      Fragment,
+      null,
+      h(
+        'ul',
+        { className: 'pi-facts', 'data-b': '' },
+        facts.map(([t, d]) => h('li', { key: t }, h('b', null, t), d))
+      ),
+      h(
+        'div',
+        { className: 'pi-belts', 'aria-hidden': 'true' },
+        h('div', { className: 'pi-belt', 'data-belt': '-1' }, h('div', null, belt(beltA, 'a'))),
+        h('div', { className: 'pi-belt alt', 'data-belt': '1' }, h('div', null, belt(beltB, 'b')))
+      ),
+      h(
+        'section',
+        { className: 'pi-statement', 'aria-label': 'Our mission' },
+        h('p', { className: 'pi-scrub', 'data-scrub': '' }, statement.map((w, i) => h('span', { key: i }, w + ' ')))
+      ),
+      h(
+        'section',
+        { className: 'pi-numbers', 'aria-label': 'Sprout2STEM in numbers' },
+        h(
+          'div',
+          { className: 'pi-numgrid' },
+          numbers.map(([n, l], i) =>
+            h('div', { key: l, className: 'pi-num pi-rv', style: { '--i': i } }, h('b', null, h('span', { 'data-count': n }, String(n))), h('span', null, l))
           )
         )
       )
@@ -2583,6 +2688,7 @@
         'main',
         null,
         h(HeroSection, { reducedMotion }),
+        h(PiInterlude, { stats }),
         h(AboutSection),
         h(StemSection, { disciplines }),
         h(ChapterSection, { stats }),
