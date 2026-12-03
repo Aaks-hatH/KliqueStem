@@ -35,6 +35,9 @@
     tiktok: 'https://www.tiktok.com/@sbsprout2stem',
   };
 
+  const GOFUNDME_URL = 'https://www.gofundme.com/f/Help-sprout2stems-Funding-For-Events';
+  const GOFUNDME_WIDGET = 'https://www.gofundme.com/f/Help-sprout2stems-Funding-For-Events/widget/large?attribution_id=sl%3Ad40dd733-09b2-4daa-8c4c-891d256f7cf5';
+
   const NAV_ITEMS = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
@@ -42,6 +45,7 @@
     { id: 'chapter', label: 'Our Chapter' },
     { id: 'team', label: 'Our Leadership' },
     { id: 'events', label: 'Events' },
+    { id: 'donate', label: 'Donate' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -1842,7 +1846,8 @@
             'div',
             { className: 'cp-hero__actions', 'data-b': '' },
             h('a', { href: '#stem', className: 'cp-btn cp-btn--gold' }, 'Explore STEM'),
-            h('a', { href: '#contact', className: 'cp-btn cp-btn--outline' }, 'Join the Chapter')
+            h('a', { href: '#contact', className: 'cp-btn cp-btn--outline' }, 'Join the Chapter'),
+            h('a', { href: '#donate', className: 'cp-btn cp-btn--outline' }, 'Donate')
           )
         ),
         h(HeroSlab)
@@ -2288,7 +2293,8 @@
         h('p', { className: 'cp-lead' }, 'Stay updated on upcoming South Brunswick High School chapter meetings, hands-on workshops, and announcements. RSVP below to hold your spot.'),
         cats.length > 2 && list.length >= 3 ? h('div', { className: 'ev-filters', role: 'group', 'aria-label': 'Filter events' }, cats.map((c) => h('button', { key: c, type: 'button', className: 'ev-filter' + (c === filter ? ' is-on' : ''), 'aria-pressed': c === filter, onClick: () => setFilter(c) }, c))) : null,
         shown.length ? h('div', { className: 'cp-grid-2 ev-grid' }, shown.map((ev) => h(EventCard, { key: ev.id, ev, onRsvp: (e) => setRsvpFor(e.id) })))
-          : h('p', { className: 'ev-empty' }, 'No events here yet. Follow @sbsprout2stem on Instagram, YouTube and TikTok for updates.')
+          : h('p', { className: 'ev-empty' }, 'No events here yet. Follow @sbsprout2stem on Instagram, YouTube and TikTok for updates.'),
+        h('p', { className: 'cp-lead', style: { marginTop: '2rem' } }, 'Events like these run on donations. ', h('a', { href: '#donate', style: { color: 'var(--cp-yellow)' } }, 'Help fund the next one \u2192'))
       ),
       openEv ? h(RsvpDialog, { ev: openEv, onClose: () => setRsvpFor(null), onDone: reload }) : null
     );
@@ -2524,6 +2530,49 @@
     ]);
   }
 
+  /* ---- GoFundMe: the widget is rendered once; every other Donate link points to this section ---- */
+  function GoFundMeEmbed() {
+    const ref = useRef(null);
+    useEffect(() => {
+      /* GoFundMe's embed.js only scans the page when it loads, and React renders after load, so (re)inject it once the div exists */
+      const old = document.getElementById('gfm-embed-js');
+      if (old) old.remove();
+      const sc = document.createElement('script');
+      sc.id = 'gfm-embed-js';
+      sc.defer = true;
+      sc.src = 'https://www.gofundme.com/static/js/embed.js';
+      document.body.appendChild(sc);
+      return () => { sc.remove(); };
+    }, []);
+    return h('div', { ref, className: 'gfm-embed', 'data-url': GOFUNDME_WIDGET });
+  }
+
+  function DonateSection() {
+    return h(
+      'section',
+      { id: 'donate', className: 'cp-section' },
+      h(
+        'div',
+        { className: 'cp-container cp-reveal' },
+        h('span', { className: 'cp-eyebrow' }, 'Support the chapter'),
+        h('h2', { className: 'cp-heading' }, 'Help Fund Our Events'),
+        h('p', { className: 'cp-lead' }, 'Sprout2STEM keeps STEM education accessible and free for students. Your donation pays for workshops, supplies and events run by our student volunteers.'),
+        h(
+          'div',
+          { className: 'cp-grid-2', style: { alignItems: 'center', marginTop: '2rem' } },
+          h(GoFundMeEmbed),
+          h(
+            'div',
+            null,
+            h('p', { style: { color: 'var(--cp-muted)' } }, 'Every dollar goes toward hands-on STEM events for the community. Can\u2019t give right now? Sharing the fundraiser helps just as much.'),
+            h('div', { className: 'cp-hero__actions' },
+              h('a', { href: GOFUNDME_URL, target: '_blank', rel: 'noopener noreferrer', className: 'cp-btn cp-btn--gold' }, 'Donate on GoFundMe'))
+          )
+        )
+      )
+    );
+  }
+
   function FaqAndContactSection() {
     const [openFaq, setOpenFaq] = useState(0);
 
@@ -2606,6 +2655,7 @@
             'nav',
             { className: 'nx-foot__links', 'aria-label': 'Footer' },
             NAV_ITEMS.map((item) => h('a', { key: item.id, href: '#' + item.id }, item.label)),
+            h('a', { href: GOFUNDME_URL, target: '_blank', rel: 'noopener noreferrer' }, 'GoFundMe'),
             h('a', { href: SOCIAL_LINKS.instagram, target: '_blank', rel: 'noopener noreferrer' }, 'Instagram'),
             h('a', { href: SOCIAL_LINKS.youtube, target: '_blank', rel: 'noopener noreferrer' }, 'YouTube'),
             h('a', { href: SOCIAL_LINKS.tiktok, target: '_blank', rel: 'noopener noreferrer' }, 'TikTok')
@@ -2694,6 +2744,7 @@
         h(ChapterSection, { stats }),
         h(TeamSection, { roster }),
         h(EventsSection, { events }),
+        h(DonateSection),
         h(FaqAndContactSection)
       ),
       h(Footer)
