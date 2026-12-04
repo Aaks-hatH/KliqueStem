@@ -62,3 +62,18 @@ body:has(dialog.rsvp-dialog[open]) { overflow: hidden; }
 @keyframes rsvpPop { from { transform: scale(.4); opacity: 0; } }
 @media (max-width: 520px) { .rsvp-panel { padding: 1.3rem 1.1rem; } .ev-facts div { flex-direction: column; gap: 0; } .ev-actions .cp-btn { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .rsvp-dialog[open] .rsvp-panel, .rsvp-check { animation: none; } .ev-meter__bar i { transition: none; } }
+
+/* ---------- PlanIt embed ---------- */
+.planit-embed { margin: 2.5rem 0 3rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(255,255,255,.03); }
+.planit-embed__head { margin-bottom: 1.25rem; }
+.planit-embed__title { margin: .25rem 0 .35rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+.planit-embed__lead { margin: 0; }
+.planit-embed__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 1.75rem); align-items: start; }
+.planit-embed__col { min-width: 0; min-height: 200px; }
+.planit-embed__col--form { position: sticky; top: 5.5rem; }
+.planit-embed__fallback { margin: 1rem 0 0; font-size: .85rem; color: var(--cp-muted); }
+.planit-embed__fallback a { color: var(--cp-yellow); }
+@media (max-width: 860px) {
+  .planit-embed__grid { grid-template-columns: 1fr; }
+  .planit-embed__col--form { position: static; }
+}
