@@ -2271,6 +2271,48 @@
           cal && !ev.past ? h('a', { className: 'ev-cal', href: cal, target: '_blank', rel: 'noopener noreferrer' }, 'Add to calendar') : null)) : null);
   }
 
+  /* ---------- PlanIt embed: event card + inline RSVP form (https://planitapp.onrender.com) ---------- */
+  const PLANIT_EVENT = 'rogue-ai-sprout-stem';
+  const PLANIT_ORIGIN = 'https://planitapp.onrender.com';
+  function PlanItWidget({ kind, view, extra }) {
+    const ref = useRef(null);
+    useEffect(() => {
+      const box = ref.current; if (!box) return;
+      box.textContent = '';
+      const d = document.createElement('div');
+      d.setAttribute('data-planit', kind);
+      d.setAttribute('data-event', PLANIT_EVENT);
+      if (view) d.setAttribute('data-view', view);
+      d.setAttribute('data-theme', 'dark');
+      d.setAttribute('data-accent', 'c8f542');
+      d.setAttribute('data-bg', 'transparent');
+      d.setAttribute('data-radius', '14');
+      Object.keys(extra || {}).forEach((k) => d.setAttribute(k, extra[k]));
+      box.appendChild(d);
+      const run = () => { if (window.PlanIt) { try { window.PlanIt.mount(d); } catch (e) { try { window.PlanIt.scan(); } catch (_) {} } return true; } return false; };
+      if (run()) return;
+      if (!document.getElementById('planit-embed-js')) {
+        const sc = document.createElement('script');
+        sc.id = 'planit-embed-js'; sc.async = true; sc.src = PLANIT_ORIGIN + '/embed.js';
+        document.head.appendChild(sc);
+      }
+      const t = setInterval(() => { if (run()) clearInterval(t); }, 300);
+      return () => clearInterval(t);
+    }, []);
+    return h('div', { ref, className: 'planit-slot' });
+  }
+  function PlanItEmbed() {
+    return h('div', { className: 'planit-embed', id: 'rsvp-planit' },
+      h('div', { className: 'planit-embed__head' },
+        h('span', { className: 'cp-eyebrow' }, 'Featured event'),
+        h('h3', { className: 'planit-embed__title' }, 'Rogue AI: Sprout2STEM'),
+        h('p', { className: 'cp-lead planit-embed__lead' }, 'Everything you need to know, plus a form to hold your spot.')),
+      h('div', { className: 'planit-embed__grid' },
+        h('div', { className: 'planit-embed__col' }, h(PlanItWidget, { kind: 'event', extra: { 'data-cta': 'none' } })),
+        h('div', { className: 'planit-embed__col planit-embed__col--form' }, h(PlanItWidget, { kind: 'rsvp', view: 'form' }))),
+      h('p', { className: 'planit-embed__fallback' }, 'Widget not loading? ', h('a', { href: PLANIT_ORIGIN + '/rsvp/' + PLANIT_EVENT, target: '_blank', rel: 'noopener noreferrer' }, 'RSVP on PlanIt \u2192')));
+  }
+
   function EventsSection({ events }) {
     const [list, setList] = useState(events);
     const [filter, setFilter] = useState('All');
@@ -2291,6 +2333,7 @@
         h('span', { className: 'cp-eyebrow' }, 'Gatherings and workshops'),
         h('h2', { className: 'cp-heading' }, 'Meetings & Events'),
         h('p', { className: 'cp-lead' }, 'Stay updated on upcoming South Brunswick High School chapter meetings, hands-on workshops, and announcements. RSVP below to hold your spot.'),
+        h(PlanItEmbed),
         cats.length > 2 && list.length >= 3 ? h('div', { className: 'ev-filters', role: 'group', 'aria-label': 'Filter events' }, cats.map((c) => h('button', { key: c, type: 'button', className: 'ev-filter' + (c === filter ? ' is-on' : ''), 'aria-pressed': c === filter, onClick: () => setFilter(c) }, c))) : null,
         shown.length ? h('div', { className: 'cp-grid-2 ev-grid' }, shown.map((ev) => h(EventCard, { key: ev.id, ev, onRsvp: (e) => setRsvpFor(e.id) })))
           : h('p', { className: 'ev-empty' }, 'No events here yet. Follow @sbsprout2stem on Instagram, YouTube and TikTok for updates.'),
